@@ -8,12 +8,18 @@
   </header>
 
   <p class="note preview" id="previewNote" hidden>Előnézet: a fiókok még nincsenek bekötve, ezért itt minden csak ebben a böngészőben mentődik el.</p>
+  <p class="note preview" id="notice" role="status" hidden></p>
 
   <section class="card mark" id="circle" hidden>
     <div class="wm spin" data-ring aria-hidden="true"></div>
     <h2>A köröd</h2>
     <p class="tag" style="margin:0" id="circleDate"></p>
+    <div id="circleErr" hidden>
+      <p class="desc">A körödet most nem sikerült betölteni. Az adataid megvannak, nem változott semmi. Ellenőrizd az internetkapcsolatot.</p>
+      <button class="btn ghost" type="button" id="retryLoad">Újra megpróbálom</button>
+    </div>
     <ul class="people" id="people"></ul>
+    <p class="formerr" id="circleMsg" role="alert" hidden></p>
     <p class="small" id="circleEmpty" hidden>Még senkit nem mentettél el. Nézz meg valakit lent, és add hozzá a körödhöz.</p>
     <p class="small" id="circleLimit"></p>
     <button class="btn ghost" type="button" id="newCompare">Új ember hozzáadása</button>
@@ -28,7 +34,7 @@
   <form class="card" id="form" novalidate>
     <div class="person">
       <div class="who">Te</div>
-      <div><label for="d1">Mikor születtél?</label><input type="date" id="d1" required min="1920-01-01" max="2026-12-31"></div>
+      <div><label for="d1">Mikor születtél?</label><input type="date" id="d1" required min="1920-01-01"></div>
       <div class="row2">
         <div><label for="t1">Időpont <span class="opt">ha tudod</span></label><input type="time" id="t1"></div>
         <div class="place"><label for="c1">Hely <span class="opt">ha tudod</span></label><input type="text" id="c1" autocomplete="off" placeholder="pl. Szeged" role="combobox" aria-expanded="false" aria-controls="c1s"><ul class="sugg" id="c1s" role="listbox" hidden></ul></div>
@@ -40,7 +46,7 @@
       <div class="who">Ő</div>
       <div><label for="rel">Ki ő neked?</label><select id="rel"><option value="par">A párom</option><option value="gyerek">A gyerekem</option><option value="szulo">A szülőm</option><option value="testver">A testvérem</option><option value="barat">A barátom</option><option value="munkatars">A munkatársam</option><option value="egyeb">Egyéb</option></select></div>
       <div id="relxw" hidden><label for="relx">Ki ő neked? (pl. szomszéd, főnök)</label><input type="text" id="relx" maxlength="30" autocomplete="off" placeholder="Kapcsolat, ne nevet írj"></div>
-      <div><label for="d2" id="d2l">Mikor született?</label><input type="date" id="d2" required min="1920-01-01" max="2026-12-31"></div>
+      <div><label for="d2" id="d2l">Mikor született?</label><input type="date" id="d2" required min="1920-01-01"></div>
       <div class="row2">
         <div><label for="t2">Időpont <span class="opt">ha tudod</span></label><input type="time" id="t2"></div>
         <div class="place"><label for="c2">Hely <span class="opt">ha tudod</span></label><input type="text" id="c2" autocomplete="off" placeholder="pl. Szeged" role="combobox" aria-expanded="false" aria-controls="c2s"><ul class="sugg" id="c2s" role="listbox" hidden></ul></div>
@@ -99,7 +105,8 @@
         <li>3 ember ingyen</li>
       </ul>
       <button class="btn" type="button" id="saveBtn">Ingyenes regisztráció és mentés</button>
-      <p class="small center" id="saveMsg" hidden></p>
+      <button class="btn ghost" type="button" id="twinBtn" hidden>Hozzáadom másik emberként (pl. ikertestvér)</button>
+      <p class="small center" id="saveMsg" role="status" hidden></p>
     </section>
 
     <section class="card mark hook" id="hookLinks">
