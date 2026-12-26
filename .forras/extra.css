@@ -91,3 +91,24 @@ input[type=date],select,input[type=text]{font-size:16px;min-height:46px}
 .ds{font-size:1.5rem;min-width:36px;min-height:36px}
 input[type=time]{width:100%;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-size:16px;min-height:46px}
 .row2{align-items:end}
+.person[hidden]{display:none}
+.person[hidden] + .person{margin-top:0;padding-top:0;border-top:0}
+.back{align-self:flex-start;font-size:1rem;min-height:44px;text-decoration:none}
+.inner{gap:14px}
+.inner header{padding-top:0}
+.inner header .motif,.inner header .tag{display:none}
+.inner h1{font-size:1.4rem}
+#formTitle{margin-bottom:12px}
+h2:focus{outline:none}
+.formlinks{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:8px}
+.formlinks .linkbtn,.pact2 .linkbtn{min-height:44px}
+.meline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.meline[hidden]{display:none}
+.meline b{color:var(--gold);font-weight:700;margin-right:4px}
+.people .open{display:block;width:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.people .go{display:block;margin-top:10px;color:var(--gold);font-weight:600;font-size:.9rem}
+.people .day,.people .dtext{display:block}
+.people .dtext{margin-top:4px;font-size:.95rem}
+.state{font-size:.85rem;font-weight:700;color:var(--muted)}
+.state.ok{color:var(--good)}
+#pcard h2{color:var(--gold);font-size:1.5rem;overflow-wrap:anywhere}
