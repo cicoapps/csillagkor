@@ -37,6 +37,7 @@ input[type=date],select,input[type=text]{font-size:16px;min-height:46px}
 .ovbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ovbtns .btn{margin-top:0}
 .acct{display:flex;gap:12px;justify-content:center;align-items:center;font-size:.85rem;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 .acct[hidden]{display:none}
+.loginbtn{width:auto;margin:0;padding:8px 20px;min-height:44px;font-size:.95rem}
 .note.preview{margin:0;font-size:.85rem}
 .people{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:12px}
 .people li{background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px}

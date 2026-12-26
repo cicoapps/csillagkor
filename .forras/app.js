@@ -54,13 +54,13 @@ async function saveData(next){
   S.data=next;
 }
 async function signedIn(u){
-  S.user=u;S.data=null;S.loadErr=false;
+  S.user=u;S.data=null;S.loadErr=false;$("loginBar").hidden=true;
   let d;
   try{d=await loadData()}catch(e){
     // Betöltési hibánál tilos üres körrel folytatni: a következő mentés felülírná a valódi adatokat.
     if(S.user!==u)return;
     S.loadErr=true;if(S.pending)lsSet("ck_pending",S.pending);
-    renderCircle();return;
+    renderCircle();goCircle();return;
   }
   if(S.user!==u)return;
   S.data=d;
@@ -69,7 +69,10 @@ async function signedIn(u){
   S.pending=null;lsSet("ck_pending",r==="fail"?p:null);
   renderCircle();
   if(r==="fail")circleMsg(SAVE_ERR);
+  goCircle();
 }
+// A „Belépés” gomb után egyből a kör jelenjen meg.
+function goCircle(){if(S.toCircle){S.toCircle=false;showCircle()}}
 function circleMsg(t){const m=$("circleMsg");m.hidden=!t;m.textContent=t||""}
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
@@ -79,7 +82,7 @@ function clearForm(){
   $("rel").value="par";$("relx").value="";relUI();$("people").innerHTML="";
   $("formNote").textContent="Regisztráció nélkül is megnézheted, és semmit nem mentünk el.";
 }
-function signedOut(){S.user=null;S.data=null;S.loadErr=false;$("circle").hidden=true;$("acctBar").hidden=true;updateSaveCard()}
+function signedOut(){S.user=null;S.data=null;S.loadErr=false;$("circle").hidden=true;$("acctBar").hidden=true;$("loginBar").hidden=false;updateSaveCard()}
 if(S.fb){
   S.auth.onAuthStateChanged(u=>u?signedIn(u):signedOut());
   if(S.auth.isSignInWithEmailLink(location.href)){
@@ -92,7 +95,7 @@ if(S.fb){
   $("previewNote").textContent=OFF_MSG+" Az eredményt így is megnézheted, de a köröd és a mentés csak kapcsolattal működik.";
 }else{
   $("previewNote").hidden=false;
-  const u=lsGet("ck_user");if(u)signedIn(u);
+  const u=lsGet("ck_user");if(u)signedIn(u);else $("loginBar").hidden=false;
 }
 
 function openAuth(msg){
@@ -122,7 +125,9 @@ $("mLogin").addEventListener("click",async()=>{
     ev("regisztracio","email_link");
   }catch(e){authErr("Most nem sikerült elküldeni. Próbáld újra pár perc múlva.")}
 });
-$("authX").addEventListener("click",()=>{$("auth").hidden=true});
+// Sima belépésnél semmi nem kerül be a körbe, csak betöltjük.
+$("loginBtn").addEventListener("click",()=>{S.pending=null;lsSet("ck_pending",null);S.toCircle=true;notice("");openAuth("")});
+$("authX").addEventListener("click",()=>{S.toCircle=false;$("auth").hidden=true});
 $("toPrivacy").addEventListener("click",()=>{$("auth").hidden=true;$("adatok").open=true});
 
 /* ---------- Számítás ---------- */
