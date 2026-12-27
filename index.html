@@ -257,6 +257,13 @@ h2:focus{outline:none}
 .state{font-size:.85rem;font-weight:700;color:var(--muted)}
 .state.ok{color:var(--good)}
 #pcard h2{color:var(--gold);font-size:1.5rem;overflow-wrap:anywhere}
+.own{margin-top:12px}
+.own textarea{width:100%;min-height:84px;background:var(--ink-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;resize:vertical}
+.own .check{align-items:flex-start;min-height:44px;margin-top:8px}
+.own .check input{margin-top:4px}
+.own .ovbtns{margin-top:8px}
+.help p{margin:0}
+.help p + p{margin-top:10px}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
@@ -414,7 +421,8 @@ h2:focus{outline:none}
     <summary>Adatkezelési tájékoztató</summary>
     <p><b>Adatkezelő:</b> <span class="ctl">Polgár Norbert</span>, e-mail: <span class="ctlm">cicoapps@gmail.com</span>.</p>
     <p><b>Regisztráció nélkül</b> semmilyen személyes adatot nem kezelünk: a születési dátumokat a készüléked számolja, nem küldjük el sehová. Névtelen használati statisztikát gyűjtünk (például hány eredményt néztek meg, melyik kapcsolattípust, hányan kattintottak a teljes elemzésre, melyik napi üzenet vált be), és ha értékeled az eredményt, az értékelést és a megjegyzésedet. Ebben nincs név, dátum, e-mail-cím vagy IP-cím, és sütit sem használunk hozzá.</p>
-    <p><b>Regisztráció esetén</b> ezeket tároljuk: az e-mail-címedet (Google-belépésnél a Google-fiókod nevét is), a saját születési adataidat (dátum, és ha megadod, időpont és település), és akiket a körödhöz adsz: a kapcsolat típusát, a születési adataikat, a becenevet, ha megadsz ilyet, és ha választasz a listából, azt is, mi foglalkoztat vele kapcsolatban, és hányadik lépésnél tartasz. Az adatokat csak arra használjuk, hogy a köröd és a napi üzenetek működjenek. Másnak nem adjuk át, és reklámra nem használjuk.</p>
+    <p><b>Regisztráció esetén</b> ezeket tároljuk: az e-mail-címedet (Google-belépésnél a Google-fiókod nevét is), a saját születési adataidat (dátum, és ha megadod, időpont és település), és akiket a körödhöz adsz: a kapcsolat típusát, a születési adataikat, a becenevet, ha megadsz ilyet, és ha megadod, azt is, mi foglalkoztat vele kapcsolatban (a választott témát vagy a saját mondatodat), és hányadik lépésnél tartasz. Az adatokat csak arra használjuk, hogy a köröd és a napi üzenetek működjenek. Másnak nem adjuk át, és reklámra nem használjuk.</p>
+    <p><b>A saját mondatod:</b> ha az „Egyéb” mezőbe írsz, a mondatot a köröd adatai között tároljuk. A témát a készüléked keresi meg hozzá, a szöveget ehhez nem küldjük el sehová. Az appban csak te látod; az adatkezelő az adatbázis kezelőjeként technikailag hozzáférhet, de nem használja másra. Ha listából választasz témát, a mondatod törlődik a körödből. Ha külön bejelölöd, a mondatot a kapcsolat típusával együtt, név és fiók nélkül a fejlesztőnek is elküldjük, hogy lássa, milyen téma hiányzik. Ezt később nem tudjuk hozzád kötni, ezért kérésre törölni sem. Nevet és egészségi vagy más érzékeny adatot ne írj bele.</p>
     <p><b>Jogalap:</b> a hozzájárulásod, amit a regisztrációnál adsz meg. Más emberek születési dátumát csak akkor add meg, ha ők nem bánják; nevet ne írj, becenév elég.</p>
     <p><b>Tárolás:</b> a Google Firebase szolgáltatásában. A köröd adatai az Európai Unióban (Frankfurt) lévő szerveren vannak, a belépéshez szükséges e-mail-címet a Google Firebase belépési szolgáltatása kezeli. Az adatokat addig őrizzük, amíg a fiókod megvan.</p>
     <p><b>Jogaid:</b> a fiókodat és minden adatodat bármikor törölheted a „Fiók → Fiók törlése” gombbal. Kérhetsz tájékoztatást vagy helyesbítést a fenti e-mail-címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, naih.hu) fordulhatsz.</p>
@@ -772,10 +780,11 @@ const NAPI={
   kicsi:["Ma mindketten nyűgösebbek lehettek.","Ma nem kell programot kitalálnod. Elég, ha közel vagytok egymáshoz."]
  },
 
- /* „Mi foglalkoztat most vele kapcsolatban?” A kulcsot (turelem, ido, beszelgetes) ne írd át, mert azt mentjük el.
-    kinek: melyik kapcsolatnál választható. piheno: ezt írjuk pihenőnapon. lepesek: [cím, mit tegyél ma, mit kérdezz meg]. */
+ /* „Mi foglalkoztat most vele kapcsolatban?” A kulcsot (turelem, ido stb.) ne írd át, mert azt mentjük el.
+    kinek: melyik kapcsolatnál választható. piheno: ezt írjuk pihenőnapon. lepesek: [cím, mit tegyél ma, mit kérdezz meg].
+    szavak: ha valaki a saját szavaival írja le, ezekről ismerjük fel a témát. Szókezdetek ékezet nélkül; a $ végű csak egész szóként számít. */
  temak:{
-  turelem:{n:"Több türelem",kinek:["par","gyerek","szulo","kozel","munka"],
+  turelem:{n:"Több türelem",szavak:["turel","ideges","felidegesit","kiabal","ordit","duhos","duhit","lassu","siet","surget","idegesit","felkap","hiszti","kiakaszt"],kinek:["par","gyerek","szulo","kozel","munka"],
    piheno:["Ma ne akarj javítani semmit. Elég, ha nem sietsz.","Ma nincs feladat. Ha elfogy a türelmed, menj ki egy percre, és kezdd újra."],
    lepesek:[["Vedd észre, mikor fogy el","Figyeld meg, melyik helyzetben leszel türelmetlen vele. Ma még ne változtass semmin.","Mikor érzed úgy, hogy sürgetlek?"],
     ["Adj neki három másodpercet","Mielőtt válaszolsz neki, számolj el magadban háromig.","Befejezted, vagy mondanál még valamit?"],
@@ -783,7 +792,7 @@ const NAPI={
     ["Kérj, ne sürgess","Ha ma kell tőle valami, a „siess” helyett mondj egy időpontot.","Mennyi idő kell hozzá?"],
     ["Engedj el egy apróságot","Válassz egy apróságot, ami zavar, és ma hagyd szó nélkül.","Van valami, amit én csinálok, és téged zavar?"],
     ["Vedd észre, mi lett könnyebb","Mondj neki egy helyzetet az elmúlt napokból, amikor jó volt együtt, sietség nélkül.","Te mit vettél észre rajtam mostanában?"]]},
-  ido:{n:"Több közös idő",kinek:["par","gyerek","szulo","kozel"],
+  ido:{n:"Több közös idő",szavak:["keves ido","nincs ido","nincs ra ido","kozos ido","kozos program","egyutt lenni","dolgozik","sokat dolgoz","telefonoz","telefonjat","telefonja$","ritkan talalk","keveset talalk","elfoglalt","nem er ra"],kinek:["par","gyerek","szulo","kozel"],
    piheno:["Ma nem kell program. Elég egy rövid jelzés, hogy gondolsz rá.","Ma az is elég, ha egy helyiségben vagytok, vagy küldesz neki egy szívet."],
    lepesek:[["Találj tíz percet","Adj neki ma tíz olyan percet, amikor nincs a kezedben telefon. Ha távol van, hívd fel.","Mi volt ma a legjobb a napodban?"],
     ["Kapcsolódj be abba, ami az övé","Csatlakozz ahhoz, amit amúgy is csinál, vagy kérdezz róla.","Mi köti le mostanában a figyelmedet?"],
@@ -791,14 +800,63 @@ const NAPI={
     ["Próbáljatok ki valami újat","Válasszatok közösen valamit, amit együtt még sosem csináltatok. Lehet egy étel vagy egy útvonal is.","Mit próbálnál ki velem?"],
     ["Idézzetek fel egy jó napot","Keress elő egy közös képet, és mutasd meg neki.","Mi volt azon a napon a legjobb?"],
     ["Tegyétek be a naptárba","Írjátok be a következő közös programot, nappal és órával.","Minek örülnél a legjobban?"]]},
-  beszelgetes:{n:"Egy nehéz beszélgetés",kinek:["par","gyerek","szulo","kozel","munka"],
+  beszelgetes:{n:"Egy nehéz beszélgetés",szavak:["megbeszel","elmondani","elmondjam","szoba hoz","beszelni vele","beszelnem","bevall","nem merem","hogyan mondjam","kimondani","nem hallgat","nem figyel ram"],kinek:["par","gyerek","szulo","kozel","munka"],
    piheno:["Ma ne kezdj bele. Ha nagyon feszít, írd le magadnak, és hagyd holnapra.","Ma nem kell semmit eldöntened. Attól, hogy vársz vele, még nem adtad fel."],
    lepesek:[["Tisztázd magadban","Írd le magadnak egy mondatban, minek kellene másképp lennie. Neki ma még nem kell szólnod.",""],
     ["Kérj tőle jó időpontot","Ne este tízkor és ne indulás előtt hozd szóba. Előbb csak időpontot kérj.","Szeretnék veled beszélni valamiről. Mikor lenne jó neked?"],
     ["Kezdd magaddal","Készítsd elő az első mondatodat úgy, hogy rólad szóljon: „nekem nehéz, amikor…”.",""],
     ["Előbb hallgasd meg","Ha neki is jó, ma beszéljetek. Az első öt percben csak hallgasd, és ne védekezz.","Te hogyan látod ezt?"],
     ["Egyezzetek meg egy apróságban","Válasszatok egyetlen dolgot, amit egy hétig kipróbáltok.","Mi lenne az első lépés, ami neked is belefér?"],
-    ["Köszönd meg neki","Mondd el, hogy jólesett, hogy beszélt veled, akkor is, ha nem oldódott meg minden.","Maradt még benned valami?"]]}
+    ["Köszönd meg neki","Mondd el, hogy jólesett, hogy beszélt veled, akkor is, ha nem oldódott meg minden.","Maradt még benned valami?"]]},
+  kibekules:{n:"Kibékülés vita után",szavak:["veszek","osszevesz","vita","vitaz","vitat","bekul","kibekul","megbant","megsert","haragsz","harag","bocsanat","megbocsat","duzzog","nem szol hozzam","nem beszelunk"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne térj vissza a vitára. Egy nap csend is segíthet lehiggadni.","Ma elég, ha nem mélyül tovább. A többi ráér."],
+   lepesek:[["Várd meg, amíg lehiggadsz","Ma ne az igazadat keresd. Írd le magadnak, mi fájt a legjobban, és mit szeretnél helyette.",""],
+    ["Nézd meg az ő szemével","Írd le egy mondatban, ő mit érezhetett közben. Nem kell egyetértened vele.",""],
+    ["Tedd meg az első lépést","Küldj neki egy rövid, kedves jelzést, amiben nincs szó a vitáról.","Beszélünk róla, ha már mindketten nyugodtabbak vagyunk?"],
+    ["Kérj bocsánatot a te részedért","Mondd ki azt az egy dolgot, amit te csinálnál másképp. Ne tedd hozzá, hogy „de te is”.","Mi esett neked a legrosszabbul?"],
+    ["Beszéljétek meg a következőt","Találjatok ki egy jelet vagy egy szót, amivel bármelyikőtök szünetet kérhet.","Mi segítene, hogy legközelebb ne fajuljon el?"],
+    ["Zárjátok le valami jóval","Csináljatok együtt valami egyszerűt, ami mindkettőtöknek jólesik, és ma ne hozd elő a vitát.","Van még valami, amit nem mondtál el?"]]},
+  tavolsag:{n:"Eltávolodtunk egymástól",szavak:["eltavolod","tavol","elhideg","hideg","kozony","kozelebb","elmarad","kihul","mar nem olyan","nem keres","nem hiv","ritkan beszel","elmulik","idegen","megszakad"],kinek:["par","gyerek","szulo","kozel"],
+   piheno:["Ma ne mérd, ki keresi többet a másikat. Holnap folytatjátok.","Ma nem kell közelebb lépned. Elég, ha nem lépsz hátrébb."],
+   lepesek:[["Emlékezz, mi kötött össze","Írj le három dolgot, amit szerettél abban, ahogy régen együtt voltatok.",""],
+    ["Küldj egy apró jelet","Írj vagy mondj neki egy mondatot arról, miről jutott ma eszedbe. Ne várj rá választ.","Te emlékszel még erre?"],
+    ["Kérdezz a mostani életéről","Ma úgy kérdezd, mintha most ismernéd meg. Tedd félre, amit biztosra veszel róla.","Mi változott nálad mostanában, amiről nem tudok?"],
+    ["Mondd ki, hogy hiányzik","Mondd el neki egyszerűen, szemrehányás nélkül, hogy hiányzik a közelsége.","Neked hiányzik valami abból, ahogy régen volt?"],
+    ["Hozzatok vissza egy régi szokást","Válassz egy apróságot, amit régen együtt csináltatok, és hívd meg rá.","Melyik közös szokásunkat hoznád vissza?"],
+    ["Találjatok új ritmust","Beszéljétek meg, milyen gyakran esne jól keresni egymást. Legyen kevés, de tartható.","Neked mi lenne a jó?"]]},
+  bizalom:{n:"A bizalom építése",szavak:["bizalom","bizalm","megbiz","bizni","nem bizom","bizz","hazud","hazug","atver","becsap","megcsal","felteken","titkol","gyanak","megcsalt"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne keress bizonyítékot semmire. A bizalom lassan nő.","Ma elég, ha betartod, amit megígértél. Többet nem kell tenned."],
+   lepesek:[["Nevezd meg, mi hiányzik","Írd le egy mondatban, miben szeretnél jobban bízni benne. Legyen konkrét, ne általános.",""],
+    ["Kezdd egy kis ígérettel","Ígérj meg neki valami aprót, és még ma tartsd be.","Miben számíthatnál rám jobban?"],
+    ["Mondj el valamit magadról","Ossz meg vele egy olyan gondolatot, amit általában magadban tartasz.","Van valami, amit nehéz nekem elmondanod?"],
+    ["Kérdezz, ne feltételezz","Ha ma valami furcsa, kérdezz rá nyugodtan, mielőtt magadban eldöntöd, mi történt.","Elmeséled, hogy történt?"],
+    ["Beszéljétek meg, mi segít","Mondj egy dolgot, amitől biztonságban érzed magad, és kérdezd meg, neki mi az.","Mitől érzed, hogy bízom benned?"],
+    ["Vedd észre, ami már működik","Mondj neki egy helyzetet az elmúlt napokból, amikor számíthattál rá.","Te mikor érezted, hogy számíthatsz rám?"]]},
+  hatar:{n:"Határok meghúzása",szavak:["hatar","nemet mond","beleszol","iranyit","kihasznal","tul sokat ker","raszak","ramtelepsz","ram telepsz","nem hagy beken","kritizal","elvar","kontroll","turhetetlen","uralkod","parancsol"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma nem kell megvédened semmit. Ha kérnek valamit, mondhatod, hogy holnap válaszolsz.","Ma elég, ha észreveszed, mi fáraszt. Lépni ráérsz később."],
+   lepesek:[["Vedd észre, hol sok","Figyeld meg, mikor mondasz igent úgy, hogy közben nemet szeretnél. Ma még csak vedd észre.",""],
+    ["Fogalmazd meg egy mondatban","Írd le, mit szeretnél másképp, így kezdve: „nekem az lenne jó, ha…”.",""],
+    ["Kérj időt","Ha ma kér valamit, ne válaszolj azonnal. Mondd azt, hogy átgondolod, és mikor szólsz.","Meddig kell tudnod?"],
+    ["Mondj egy kis nemet","Válassz egy apró kérést, amire most nem jut erőd, és mondj rá kedvesen, röviden nemet. Nem kell magyarázkodnod.",""],
+    ["Mondd ki, mi fontos neked","Mondd el neki nyugodtan azt a mondatot, amit a második lépésben leírtál.","Neked mi az, amiben több teret szeretnél?"],
+    ["Tarts ki kedvesen","Ha visszacsúszik a régi szokás, mondd el még egyszer ugyanazt, ugyanolyan nyugodtan.","Miben egyezzünk meg, hogy mindkettőnknek jó legyen?"]]},
+  tamasz:{n:"Nehéz időszaka van",szavak:["beteg","gyasz","meghalt","elvesztett","szomoru","depress","szorong","stressz","kimerul","nehez idosz","munkanelkul","elvesztette","kirug","korhaz","segitsek","segiteni","tamogat","vigasztal","maga alatt","rossz passz","kieg","banatos","faradt"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma nem kell felvidítanod. Elég, ha tudja, hogy ott vagy.","Ma te is pihenj. Akkor tudsz támasz lenni, ha neked is marad erőd."],
+   lepesek:[["Csak legyél ott","Jelezd neki, hogy gondolsz rá, és nem kell válaszolnia.",""],
+    ["Kérdezd meg, mi esne jól","Ne találd ki helyette. Kérdezd meg, és fogadd el, ha azt mondja, semmi.","Most inkább meghallgassalak, segítsek, vagy hagyjalak pihenni?"],
+    ["Végy le róla egy terhet","Ajánlj fel egy konkrét, apró segítséget. A „szólj, ha kell valami” helyett mondd meg, mit és mikor tudsz megtenni.","Jó lenne, ha ezt ma megcsinálnám helyetted?"],
+    ["Hallgasd meg tanács nélkül","Ha beszélni szeretne róla, ma ne javasolj megoldást. Ismételd vissza, amit hallottál.","Mi a legnehezebb benne?"],
+    ["Hozz egy kis könnyebbséget","Csináljatok vagy küldj neki valamit, aminek semmi köze a gondhoz.","Mitől lenne ma egy kicsit könnyebb a napod?"],
+    ["Ne tűnj el később sem","Írd be a naptáradba, hogy egy hét múlva is rákérdezel. Ha hosszabb ideje nincs jól, segíts neki szakembert keresni.","Van most valaki, akivel erről beszélni tudsz?"]]}
+ },
+
+ /* Saját szavakkal leírt gond. A veszely szavainál nem adunk feladatot, hanem segítő számokat mutatunk. */
+ sajat:{
+  n:"Egyéb, leírom",
+  talalt:"Ehhez ez a témánk áll a legközelebb: ",
+  nincs:"Ehhez még nincs kész témánk, ezért most a napi üzenet jön. Ha a listából valamelyik mégis illik rá, választhatod azt.",
+  veszely:["bantalmaz","megutott","megutni","megut$","megver","megvert","ver$","vernek$","veri$","megpofoz","eroszak","fojtogat","molesztal","zaklat","fenyeget","felek tole","rettegek","megol","ongyilk","meghalni","nem akar elni","nem akarok elni","vagdos","vagdal","kart tesz magaban","kart tenni"],
+  segitseg:["Amit írtál, az komolyabb annál, mint amiben egy app segíteni tud. Nem kell egyedül megoldanod.","Közvetlen veszélyben: 112. Ha bántanak: 116-006, ingyenes, éjjel-nappal. Ha nagyon nehéz lelkileg: 116-123, 24 év alatt 116-111, mindkettő ingyenes."]
  },
 
  // Gombok és a rájuk adott válasz.
@@ -863,20 +921,29 @@ function skyTxt(n,hit,p){
   return "A "+PLN[hit.tr]+" "+ALL[hit.k]+" "+w+" "+VELE[hit.who][hit.pl];
 }
 
-/* A választott téma az ember adatai között van: foc={k:téma, p:{téma:[hány lépés van meg, melyik napon lett kész az utolsó]}} */
+/* A választott téma az ember adatai között van: foc={k:téma, s:a saját mondata, ha beírta, p:{téma:[hány lépés van meg, melyik napon lett kész az utolsó]}} */
 function topicsOf(p){const g=groupOf(p);return Object.keys(NAPI.temak).filter(k=>NAPI.temak[k].kinek.includes(g))}
 function topicOf(p){const k=p.foc&&p.foc.k;return k&&topicsOf(p).includes(k)?k:""}
 function stepOf(p){ // done: a mai lépésre már válaszolt; i: a mai lépés sorszáma 0-tól
   const s=(p.foc&&p.foc.p&&p.foc.p[topicOf(p)])||[0,""],done=s[0]>0&&s[1]===today();
   return {i:done?s[0]-1:s[0],done};
 }
+// A beírt mondathoz a legtöbb egyező szó alapján keres témát. Minden a készüléken fut, a szöveg nem megy külső szolgáltatáshoz.
+function wordHits(list,s){const t=" "+fold(s).replace(/[^a-z0-9]+/g," ")+" ";return list.reduce((n,w)=>n+(t.includes(" "+(w.endsWith("$")?w.slice(0,-1)+" ":w))?w.length:0),0)}
+function inDanger(p){return !!(p.foc&&p.foc.s)&&wordHits(NAPI.sajat.veszely,p.foc.s)>0}
+function matchTopic(p,s){
+  if(wordHits(NAPI.sajat.veszely,s))return "";
+  let best="",n=0;for(const k of topicsOf(p)){const x=wordHits(NAPI.temak[k].szavak,s);if(x>n){n=x;best=k}}
+  return best;
+}
+function withOwn(p,s){const k=matchTopic(p,s);return {...withTopic(p,k),foc:{...withTopic(p,k).foc,s}}}
 function withTopic(p,k,restart){
   const old=(p.foc&&p.foc.p)||{};
-  return {...p,foc:{k,p:restart?{...old,[k]:[0,""]}:old}};
+  return {...p,foc:{k,...(restart&&p.foc.s?{s:p.foc.s}:{}),p:restart?{...old,[k]:[0,""]}:old}};
 }
 function withAnswer(p,a){
   const k=topicOf(p),{i}=stepOf(p);if(!k)return p;
-  return {...p,foc:{k,p:{...p.foc.p,[k]:a==="nem"?[i,""]:[i+1,today()]}}};
+  return {...p,foc:{...p.foc,p:{...p.foc.p,[k]:a==="nem"?[i,""]:[i+1,today()]}}};
 }
 // {id, sky, why, act, ask, rest, step, finished}
 function dailyFor(p,A,B,idx){
@@ -1007,7 +1074,7 @@ async function signedIn(u){
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
 function clearForm(){
-  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);
+  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);OWN_OPEN.clear();
   fillMe(null);fillPerson(null);$("people").innerHTML="";$("meTxt").textContent="";
   goHome();render();
 }
@@ -1343,6 +1410,17 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VIEW==="h
 function answers(){const x=lsGet("ck_nap");return x&&x.d===today()?x:{d:today(),a:{}}}
 function setAnswer(key,a){const x=answers();x.a[key]=a;lsSet("ck_nap",x)}
 function answerTxt(m,a){return a?m.last&&a!=="nem"?NAPI.valaszVege:(m.step&&NAPI.valaszLepes[a])||NAPI.valasz[a]:""}
+const OWN_OPEN=new Set(); // akinél épp nyitva van a saját mondat mezője
+function topicBox(p,m,k,tk,id){
+  const own=(p.foc&&p.foc.s)||"",open=OWN_OPEN.has(p.id),sel=own||open?"egyeb":k,opt=(v,t)=>'<option value="'+v+'"'+(v===sel?" selected":"")+'>'+esc(t)+'</option>';
+  let h='<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc>'+opt("","Csak a napi üzenet")+tk.map(x=>opt(x,NAPI.temak[x].n)).join("")+opt("egyeb",NAPI.sajat.n)+'</select>';
+  if(open)h+='<form class="own" data-own novalidate><label for="own-'+id+'">Írd le egy mondatban. Nevet ne írj.</label><textarea id="own-'+id+'" maxlength="150" rows="3" placeholder="pl. Sokat vitázunk apróságokon">'+esc(own)+'</textarea>'+
+    '<label class="check"><input type="checkbox" data-send> <span>Név nélkül elküldöm a fejlesztőnek is, hogy új téma lehessen belőle</span></label>'+
+    '<p class="formerr" role="alert" hidden></p><div class="ovbtns"><button type="submit" class="btn">Mentem</button><button type="button" class="btn ghost" data-ownx>Mégsem</button></div></form>';
+  else if(own)h+='<p class="small">Ezt írtad: „'+esc(own)+'”</p>'+(inDanger(p)?"":'<p class="small">'+(k?esc(NAPI.sajat.talalt)+'<b>'+esc(NAPI.temak[k].n)+'</b>.':esc(NAPI.sajat.nincs))+'</p>')+'<button type="button" class="linkbtn" data-ownedit>Átírom</button>';
+  if(m.finished&&!open&&!inDanger(p))h+='<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>';
+  return h+'</div>';
+}
 function personCard(p,me){
   const ok=me&&typeof Astronomy!=="undefined";let sub=esc(relOf(p)),day="";
   if(ok){
@@ -1354,8 +1432,8 @@ function personCard(p,me){
       (m.ask?'<h4>Ezt kérdezd meg</h4><p>„'+esc(m.ask)+'”</p>':"")+
       '<div class="chips fb3" role="group" aria-label="Hogy tetszett a mai üzenet?">'+[m.rest?"jo":"igen","nem","masik"].map(x=>'<button type="button" class="chipb" data-ans="'+x+'" data-msg="'+esc(m.id)+'" aria-pressed="'+(x===a)+'">'+NAPI.gomb[x]+'</button>').join("")+'</div>'+
       '<p class="ansmsg" role="status">'+esc(answerTxt(m,a))+'</p>'+
-      (tk.length?'<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc><option value="">Csak a napi üzenet</option>'+tk.map(x=>'<option value="'+x+'"'+(x===k?" selected":"")+'>'+esc(NAPI.temak[x].n)+'</option>').join("")+'</select>'+
-        (m.finished?'<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>':"")+'</div>':"");
+      (tk.length?topicBox(p,m,k,tk,id):"");
+    if(tk.length&&inDanger(p))day='<div class="note help" role="status"><p>'+NAPI.sajat.segitseg.map(esc).join("</p><p>")+'</p></div>'+topicBox(p,m,k,tk,id);
   }
   return '<li data-id="'+esc(p.id)+'"><div class="ptop"><h3 class="pn">'+esc(nameOf(p))+'</h3><span class="ps">'+sub+'</span></div>'+day+
     (ok?'<button type="button" class="linkbtn go" data-open>Elemzés megnyitása ›</button>':"")+'</li>';
@@ -1382,7 +1460,21 @@ async function changeTopic(p,k,restart){
 function cardMsg(id,t){const li=cardOf(id),m=li&&li.querySelector(".ansmsg");if(m)m.textContent=t}
 $("people").addEventListener("change",e=>{
   const s=e.target.closest("[data-foc]");if(!s)return;const id=s.closest("li").dataset.id,p=S.data.people.find(x=>x.id===id);
-  if(p)changeTopic(p,s.value);
+  if(!p)return;
+  if(s.value==="egyeb"){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  OWN_OPEN.delete(p.id);changeTopic(p,s.value);
+});
+$("people").addEventListener("submit",async e=>{
+  const f=e.target.closest("[data-own]");if(!f)return;e.preventDefault();
+  const id=f.closest("li").dataset.id,p=S.data&&S.data.people.find(x=>x.id===id);if(!p)return;
+  const err=t=>{const m=f.querySelector(".formerr");m.hidden=!t;m.textContent=t},txt=f.querySelector("textarea").value.replace(/\s+/g," ").trim(),send=f.querySelector("[data-send]").checked,b=f.querySelector("[type=submit]");
+  if(txt.length<3){err("Írj le egy rövid mondatot, vagy válassz a listából.");return}
+  err("");b.disabled=true;
+  try{await changePerson(id,x=>withOwn(x,txt))}catch(x){b.disabled=false;err(SAVE_ERR);return}
+  const q=S.data.people.find(x=>x.id===id);OWN_OPEN.delete(id);CUR_REL=p.rel;
+  // Veszélyre utaló mondatot akkor sem küldünk el, ha bejelölte.
+  if(!inDanger(q)){ev("tema","sajat:"+(topicOf(q)||"nincs"));if(send)ev("sajat_tema",topicOf(q)||"nincs",txt)}
+  redrawCard(id,"[data-foc]");
 });
 $("people").addEventListener("click",async e=>{
   const li=e.target.closest("li[data-id]");if(!li||!S.data)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
@@ -1393,6 +1485,8 @@ $("people").addEventListener("click",async e=>{
     if(m.step)try{await changePerson(p.id,x=>withAnswer(x,a))}catch(x){cardMsg(p.id,SAVE_ERR);return}
     setAnswer(p.id+id,a);mark();CUR_REL=p.rel;ev("napi_valasz",id+":"+a);return;
   }
+  if(e.target.closest("[data-ownedit]")){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  if(e.target.closest("[data-ownx]")){OWN_OPEN.delete(p.id);redrawCard(p.id,"[data-foc]");return}
   if(e.target.closest("[data-again]")){changeTopic(p,topicOf(p),true);return}
   if(e.target.closest("[data-open]")&&getMe()&&typeof Astronomy!=="undefined")openPerson(p);
 });

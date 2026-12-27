@@ -79,7 +79,7 @@ async function signedIn(u){
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
 function clearForm(){
-  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);
+  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);OWN_OPEN.clear();
   fillMe(null);fillPerson(null);$("people").innerHTML="";$("meTxt").textContent="";
   goHome();render();
 }
@@ -415,6 +415,17 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VIEW==="h
 function answers(){const x=lsGet("ck_nap");return x&&x.d===today()?x:{d:today(),a:{}}}
 function setAnswer(key,a){const x=answers();x.a[key]=a;lsSet("ck_nap",x)}
 function answerTxt(m,a){return a?m.last&&a!=="nem"?NAPI.valaszVege:(m.step&&NAPI.valaszLepes[a])||NAPI.valasz[a]:""}
+const OWN_OPEN=new Set(); // akinél épp nyitva van a saját mondat mezője
+function topicBox(p,m,k,tk,id){
+  const own=(p.foc&&p.foc.s)||"",open=OWN_OPEN.has(p.id),sel=own||open?"egyeb":k,opt=(v,t)=>'<option value="'+v+'"'+(v===sel?" selected":"")+'>'+esc(t)+'</option>';
+  let h='<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc>'+opt("","Csak a napi üzenet")+tk.map(x=>opt(x,NAPI.temak[x].n)).join("")+opt("egyeb",NAPI.sajat.n)+'</select>';
+  if(open)h+='<form class="own" data-own novalidate><label for="own-'+id+'">Írd le egy mondatban. Nevet ne írj.</label><textarea id="own-'+id+'" maxlength="150" rows="3" placeholder="pl. Sokat vitázunk apróságokon">'+esc(own)+'</textarea>'+
+    '<label class="check"><input type="checkbox" data-send> <span>Név nélkül elküldöm a fejlesztőnek is, hogy új téma lehessen belőle</span></label>'+
+    '<p class="formerr" role="alert" hidden></p><div class="ovbtns"><button type="submit" class="btn">Mentem</button><button type="button" class="btn ghost" data-ownx>Mégsem</button></div></form>';
+  else if(own)h+='<p class="small">Ezt írtad: „'+esc(own)+'”</p>'+(inDanger(p)?"":'<p class="small">'+(k?esc(NAPI.sajat.talalt)+'<b>'+esc(NAPI.temak[k].n)+'</b>.':esc(NAPI.sajat.nincs))+'</p>')+'<button type="button" class="linkbtn" data-ownedit>Átírom</button>';
+  if(m.finished&&!open&&!inDanger(p))h+='<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>';
+  return h+'</div>';
+}
 function personCard(p,me){
   const ok=me&&typeof Astronomy!=="undefined";let sub=esc(relOf(p)),day="";
   if(ok){
@@ -426,8 +437,8 @@ function personCard(p,me){
       (m.ask?'<h4>Ezt kérdezd meg</h4><p>„'+esc(m.ask)+'”</p>':"")+
       '<div class="chips fb3" role="group" aria-label="Hogy tetszett a mai üzenet?">'+[m.rest?"jo":"igen","nem","masik"].map(x=>'<button type="button" class="chipb" data-ans="'+x+'" data-msg="'+esc(m.id)+'" aria-pressed="'+(x===a)+'">'+NAPI.gomb[x]+'</button>').join("")+'</div>'+
       '<p class="ansmsg" role="status">'+esc(answerTxt(m,a))+'</p>'+
-      (tk.length?'<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc><option value="">Csak a napi üzenet</option>'+tk.map(x=>'<option value="'+x+'"'+(x===k?" selected":"")+'>'+esc(NAPI.temak[x].n)+'</option>').join("")+'</select>'+
-        (m.finished?'<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>':"")+'</div>':"");
+      (tk.length?topicBox(p,m,k,tk,id):"");
+    if(tk.length&&inDanger(p))day='<div class="note help" role="status"><p>'+NAPI.sajat.segitseg.map(esc).join("</p><p>")+'</p></div>'+topicBox(p,m,k,tk,id);
   }
   return '<li data-id="'+esc(p.id)+'"><div class="ptop"><h3 class="pn">'+esc(nameOf(p))+'</h3><span class="ps">'+sub+'</span></div>'+day+
     (ok?'<button type="button" class="linkbtn go" data-open>Elemzés megnyitása ›</button>':"")+'</li>';
@@ -454,7 +465,21 @@ async function changeTopic(p,k,restart){
 function cardMsg(id,t){const li=cardOf(id),m=li&&li.querySelector(".ansmsg");if(m)m.textContent=t}
 $("people").addEventListener("change",e=>{
   const s=e.target.closest("[data-foc]");if(!s)return;const id=s.closest("li").dataset.id,p=S.data.people.find(x=>x.id===id);
-  if(p)changeTopic(p,s.value);
+  if(!p)return;
+  if(s.value==="egyeb"){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  OWN_OPEN.delete(p.id);changeTopic(p,s.value);
+});
+$("people").addEventListener("submit",async e=>{
+  const f=e.target.closest("[data-own]");if(!f)return;e.preventDefault();
+  const id=f.closest("li").dataset.id,p=S.data&&S.data.people.find(x=>x.id===id);if(!p)return;
+  const err=t=>{const m=f.querySelector(".formerr");m.hidden=!t;m.textContent=t},txt=f.querySelector("textarea").value.replace(/\s+/g," ").trim(),send=f.querySelector("[data-send]").checked,b=f.querySelector("[type=submit]");
+  if(txt.length<3){err("Írj le egy rövid mondatot, vagy válassz a listából.");return}
+  err("");b.disabled=true;
+  try{await changePerson(id,x=>withOwn(x,txt))}catch(x){b.disabled=false;err(SAVE_ERR);return}
+  const q=S.data.people.find(x=>x.id===id);OWN_OPEN.delete(id);CUR_REL=p.rel;
+  // Veszélyre utaló mondatot akkor sem küldünk el, ha bejelölte.
+  if(!inDanger(q)){ev("tema","sajat:"+(topicOf(q)||"nincs"));if(send)ev("sajat_tema",topicOf(q)||"nincs",txt)}
+  redrawCard(id,"[data-foc]");
 });
 $("people").addEventListener("click",async e=>{
   const li=e.target.closest("li[data-id]");if(!li||!S.data)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
@@ -465,6 +490,8 @@ $("people").addEventListener("click",async e=>{
     if(m.step)try{await changePerson(p.id,x=>withAnswer(x,a))}catch(x){cardMsg(p.id,SAVE_ERR);return}
     setAnswer(p.id+id,a);mark();CUR_REL=p.rel;ev("napi_valasz",id+":"+a);return;
   }
+  if(e.target.closest("[data-ownedit]")){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  if(e.target.closest("[data-ownx]")){OWN_OPEN.delete(p.id);redrawCard(p.id,"[data-foc]");return}
   if(e.target.closest("[data-again]")){changeTopic(p,topicOf(p),true);return}
   if(e.target.closest("[data-open]")&&getMe()&&typeof Astronomy!=="undefined")openPerson(p);
 });

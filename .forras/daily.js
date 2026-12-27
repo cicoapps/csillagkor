@@ -53,20 +53,29 @@ function skyTxt(n,hit,p){
   return "A "+PLN[hit.tr]+" "+ALL[hit.k]+" "+w+" "+VELE[hit.who][hit.pl];
 }
 
-/* A választott téma az ember adatai között van: foc={k:téma, p:{téma:[hány lépés van meg, melyik napon lett kész az utolsó]}} */
+/* A választott téma az ember adatai között van: foc={k:téma, s:a saját mondata, ha beírta, p:{téma:[hány lépés van meg, melyik napon lett kész az utolsó]}} */
 function topicsOf(p){const g=groupOf(p);return Object.keys(NAPI.temak).filter(k=>NAPI.temak[k].kinek.includes(g))}
 function topicOf(p){const k=p.foc&&p.foc.k;return k&&topicsOf(p).includes(k)?k:""}
 function stepOf(p){ // done: a mai lépésre már válaszolt; i: a mai lépés sorszáma 0-tól
   const s=(p.foc&&p.foc.p&&p.foc.p[topicOf(p)])||[0,""],done=s[0]>0&&s[1]===today();
   return {i:done?s[0]-1:s[0],done};
 }
+// A beírt mondathoz a legtöbb egyező szó alapján keres témát. Minden a készüléken fut, a szöveg nem megy külső szolgáltatáshoz.
+function wordHits(list,s){const t=" "+fold(s).replace(/[^a-z0-9]+/g," ")+" ";return list.reduce((n,w)=>n+(t.includes(" "+(w.endsWith("$")?w.slice(0,-1)+" ":w))?w.length:0),0)}
+function inDanger(p){return !!(p.foc&&p.foc.s)&&wordHits(NAPI.sajat.veszely,p.foc.s)>0}
+function matchTopic(p,s){
+  if(wordHits(NAPI.sajat.veszely,s))return "";
+  let best="",n=0;for(const k of topicsOf(p)){const x=wordHits(NAPI.temak[k].szavak,s);if(x>n){n=x;best=k}}
+  return best;
+}
+function withOwn(p,s){const k=matchTopic(p,s);return {...withTopic(p,k),foc:{...withTopic(p,k).foc,s}}}
 function withTopic(p,k,restart){
   const old=(p.foc&&p.foc.p)||{};
-  return {...p,foc:{k,p:restart?{...old,[k]:[0,""]}:old}};
+  return {...p,foc:{k,...(restart&&p.foc.s?{s:p.foc.s}:{}),p:restart?{...old,[k]:[0,""]}:old}};
 }
 function withAnswer(p,a){
   const k=topicOf(p),{i}=stepOf(p);if(!k)return p;
-  return {...p,foc:{k,p:{...p.foc.p,[k]:a==="nem"?[i,""]:[i+1,today()]}}};
+  return {...p,foc:{...p.foc,p:{...p.foc.p,[k]:a==="nem"?[i,""]:[i+1,today()]}}};
 }
 // {id, sky, why, act, ask, rest, step, finished}
 function dailyFor(p,A,B,idx){
