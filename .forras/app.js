@@ -79,7 +79,7 @@ async function signedIn(u){
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
 function clearForm(){
-  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);
+  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);OWN_OPEN.clear();
   fillMe(null);fillPerson(null);$("people").innerHTML="";$("meTxt").textContent="";
   goHome();render();
 }
@@ -399,26 +399,100 @@ function renderCircle(){
   const D=S.data,me=getMe();
   $("circleErr").hidden=!S.loadErr;$("circleLoad").hidden=!!D||S.loadErr;
   $("acctMail").textContent=S.user?"Belépve: "+(S.user.email||S.user.displayName||""):"";
-  $("circleDate").textContent=new Date().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  $("circleDate").textContent=nowD().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
   $("newCompare").hidden=!D;$("newCompare").textContent=DRAFT?"Félbehagyott elemzés folytatása":"+ Új ember";
   $("meLine").hidden=!(D&&D.me);if(D&&D.me)$("meTxt").textContent=dateTxt(me);
   const P=D?D.people:[];
   $("circleEmpty").hidden=!D||P.length>0;
   $("circleLimit").textContent=P.length?P.length+" / "+FREE_LIMIT+" ember a körödben":"";
-  $("people").innerHTML=P.map(p=>{
-    let sub=esc(relOf(p)),day="";
-    if(D.me&&typeof Astronomy!=="undefined"){
-      const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.B,p.rel);
-      sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
-      day='<span class="day">'+esc(m.moon)+'</span><p>'+esc(m.text)+'</p>';
-    }
-    return '<li data-id="'+esc(p.id)+'"><button type="button" class="open" data-open><span class="ptop"><span class="pn">'+esc(nameOf(p))+'</span><span class="ps">'+sub+'</span></span>'+day.replace("<p>",'<span class="dtext">').replace("</p>","</span>")+'<span class="go">Elemzés megnyitása ›</span></button>'+
-      (day?'<div class="pact"><span class="rq">Mennyire talált a mai?</span><span class="dstars">'+starBtns(0,"ds")+'</span></div>':"")+'</li>'}).join("");
+  SHOWN=today();
+  $("people").innerHTML=P.map(p=>personCard(p,me)).join("");
 }
-$("people").addEventListener("click",e=>{
-  const li=e.target.closest("li[data-id]");if(!li)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
-  const ds=e.target.closest(".ds");
-  if(ds){const n=+ds.dataset.s;li.querySelector(".dstars").innerHTML=starBtns(n,"ds");CUR_REL=p.rel;ev("napi_ertekeles",n);return}
+let SHOWN="";
+// Reggel, az éjszakára nyitva hagyott appban is az új napi üzenet jelenjen meg.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VIEW==="home"&&S.data&&SHOWN!==today())render()});
+// A mai válasz csak ezen a készüléken marad meg: {d:nap, a:{ember+szöveg:válasz}}
+function answers(){const x=lsGet("ck_nap");return x&&x.d===today()?x:{d:today(),a:{}}}
+function setAnswer(key,a){const x=answers();x.a[key]=a;lsSet("ck_nap",x)}
+function answerTxt(m,a){return a?m.last&&a!=="nem"?NAPI.valaszVege:(m.step&&NAPI.valaszLepes[a])||NAPI.valasz[a]:""}
+const OWN_OPEN=new Set(); // akinél épp nyitva van a saját mondat mezője
+function topicBox(p,m,k,tk,id){
+  const own=(p.foc&&p.foc.s)||"",open=OWN_OPEN.has(p.id),sel=own||open?"egyeb":k,opt=(v,t)=>'<option value="'+v+'"'+(v===sel?" selected":"")+'>'+esc(t)+'</option>';
+  let h='<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc>'+opt("","Csak a napi üzenet")+tk.map(x=>opt(x,NAPI.temak[x].n)).join("")+opt("egyeb",NAPI.sajat.n)+'</select>';
+  if(open)h+='<form class="own" data-own novalidate><label for="own-'+id+'">Írd le egy mondatban. Nevet ne írj.</label><textarea id="own-'+id+'" maxlength="150" rows="3" placeholder="pl. Sokat vitázunk apróságokon">'+esc(own)+'</textarea>'+
+    '<label class="check"><input type="checkbox" data-send> <span>Név nélkül elküldöm a fejlesztőnek is, hogy új téma lehessen belőle</span></label>'+
+    '<p class="formerr" role="alert" hidden></p><div class="ovbtns"><button type="submit" class="btn">Mentem</button><button type="button" class="btn ghost" data-ownx>Mégsem</button></div></form>';
+  else if(own)h+='<p class="small">Ezt írtad: „'+esc(own)+'”</p>'+(inDanger(p)?"":'<p class="small">'+(k?esc(NAPI.sajat.talalt)+'<b>'+esc(NAPI.temak[k].n)+'</b>.':esc(NAPI.sajat.nincs))+'</p>')+'<button type="button" class="linkbtn" data-ownedit>Átírom</button>';
+  if(m.finished&&!open&&!inDanger(p))h+='<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>';
+  return h+'</div>';
+}
+function personCard(p,me){
+  const ok=me&&typeof Astronomy!=="undefined";let sub=esc(relOf(p)),day="";
+  if(ok){
+    const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.A,C.B,S.data.people.findIndex(x=>x.id===p.id)),k=topicOf(p),tk=topicsOf(p),id=esc(p.id);
+    const a=answers().a[p.id+m.id]||(m.step&&stepOf(p).done?"igen":"");
+    sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
+    day='<p class="day">'+esc(m.sky)+'</p>'+(m.step?'<p class="step">'+esc(m.step)+'</p>':"")+'<p class="why">'+esc(m.why)+'</p>'+
+      '<h4>'+(m.rest?"Ma elég ennyi":"Ezt tedd ma")+'</h4><p>'+esc(m.act)+'</p>'+
+      (m.ask?'<h4>Ezt kérdezd meg</h4><p>„'+esc(m.ask)+'”</p>':"")+
+      '<div class="chips fb3" role="group" aria-label="Hogy tetszett a mai üzenet?">'+[m.rest?"jo":"igen","nem","masik"].map(x=>'<button type="button" class="chipb" data-ans="'+x+'" data-msg="'+esc(m.id)+'" aria-pressed="'+(x===a)+'">'+NAPI.gomb[x]+'</button>').join("")+'</div>'+
+      '<p class="ansmsg" role="status">'+esc(answerTxt(m,a))+'</p>'+
+      (tk.length?topicBox(p,m,k,tk,id):"");
+    if(tk.length&&inDanger(p))day='<div class="note help" role="status"><p>'+NAPI.sajat.segitseg.map(esc).join("</p><p>")+'</p></div>'+topicBox(p,m,k,tk,id);
+  }
+  return '<li data-id="'+esc(p.id)+'"><div class="ptop"><h3 class="pn">'+esc(nameOf(p))+'</h3><span class="ps">'+sub+'</span></div>'+day+
+    (ok?'<button type="button" class="linkbtn go" data-open>Elemzés megnyitása ›</button>':"")+'</li>';
+}
+// Egymás után menti a módosításokat, hogy két gyors koppintás ne írja felül egymást.
+let SAVING=Promise.resolve();
+function changePerson(id,f){
+  const u=S.user,run=async()=>{
+    if(!S.data||S.user!==u)throw new Error("user");
+    await saveData({...S.data,people:S.data.people.map(x=>x.id===id?f(x):x)});
+  };
+  const r=SAVING.then(run);SAVING=r.catch(()=>{});return r;
+}
+function cardOf(id){return [...$("people").children].find(x=>x.dataset.id===id)}
+function redrawCard(id,sel){
+  const li=cardOf(id),p=S.data&&S.data.people.find(x=>x.id===id);if(!li||!p)return;
+  li.outerHTML=personCard(p,getMe());const f=cardOf(id).querySelector(sel);if(f)f.focus({preventScroll:true});
+}
+async function changeTopic(p,k,restart){
+  try{await changePerson(p.id,x=>withTopic(x,k,restart));CUR_REL=p.rel;ev("tema",k||"nincs")}
+  catch(e){redrawCard(p.id,"[data-foc]");cardMsg(p.id,SAVE_ERR);return}
+  redrawCard(p.id,"[data-foc]");
+}
+function cardMsg(id,t){const li=cardOf(id),m=li&&li.querySelector(".ansmsg");if(m)m.textContent=t}
+$("people").addEventListener("change",e=>{
+  const s=e.target.closest("[data-foc]");if(!s)return;const id=s.closest("li").dataset.id,p=S.data.people.find(x=>x.id===id);
+  if(!p)return;
+  if(s.value==="egyeb"){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  OWN_OPEN.delete(p.id);changeTopic(p,s.value);
+});
+$("people").addEventListener("submit",async e=>{
+  const f=e.target.closest("[data-own]");if(!f)return;e.preventDefault();
+  const id=f.closest("li").dataset.id,p=S.data&&S.data.people.find(x=>x.id===id);if(!p)return;
+  const err=t=>{const m=f.querySelector(".formerr");m.hidden=!t;m.textContent=t},txt=f.querySelector("textarea").value.replace(/\s+/g," ").trim(),send=f.querySelector("[data-send]").checked,b=f.querySelector("[type=submit]");
+  if(txt.length<3){err("Írj le egy rövid mondatot, vagy válassz a listából.");return}
+  err("");b.disabled=true;
+  try{await changePerson(id,x=>withOwn(x,txt))}catch(x){b.disabled=false;err(SAVE_ERR);return}
+  const q=S.data.people.find(x=>x.id===id);OWN_OPEN.delete(id);CUR_REL=p.rel;
+  // Veszélyre utaló mondatot akkor sem küldünk el, ha bejelölte.
+  if(!inDanger(q)){ev("tema","sajat:"+(topicOf(q)||"nincs"));if(send)ev("sajat_tema",topicOf(q)||"nincs",txt)}
+  redrawCard(id,"[data-foc]");
+});
+$("people").addEventListener("click",async e=>{
+  const li=e.target.closest("li[data-id]");if(!li||!S.data)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
+  const b=e.target.closest("[data-ans]");
+  if(b){
+    const a=b.dataset.ans,id=b.dataset.msg,k=topicOf(p),i=stepOf(p).i,m={step:k&&id===k+"-"+(i+1)};m.last=m.step&&i===NAPI.temak[k].lepesek.length-1;
+    const mark=()=>{const c=cardOf(p.id);if(c)c.querySelectorAll("[data-ans]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ans===a&&x.dataset.msg===id));cardMsg(p.id,answerTxt(m,a))};
+    if(m.step)try{await changePerson(p.id,x=>withAnswer(x,a))}catch(x){cardMsg(p.id,SAVE_ERR);return}
+    setAnswer(p.id+id,a);mark();CUR_REL=p.rel;ev("napi_valasz",id+":"+a);return;
+  }
+  if(e.target.closest("[data-ownedit]")){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  if(e.target.closest("[data-ownx]")){OWN_OPEN.delete(p.id);redrawCard(p.id,"[data-foc]");return}
+  if(e.target.closest("[data-again]")){changeTopic(p,topicOf(p),true);return}
   if(e.target.closest("[data-open]")&&getMe()&&typeof Astronomy!=="undefined")openPerson(p);
 });
 $("newCompare").addEventListener("click",startNew);

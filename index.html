@@ -218,18 +218,15 @@ input[type=date],select,input[type=text]{font-size:16px;min-height:46px}
 .links li.more{background:transparent;border:0;padding:4px 2px;color:var(--muted);font-size:.9rem}
 .fbk{text-align:center}
 .stars{display:flex;justify-content:center;gap:6px;margin-top:6px}
-.st,.ds{background:none;border:0;cursor:pointer;color:var(--line);line-height:1;padding:4px}
+.st{background:none;border:0;cursor:pointer;color:var(--line);line-height:1;padding:4px}
 .st{font-size:2.3rem;min-width:44px;min-height:44px}
-.st[aria-pressed="true"],.ds[aria-pressed="true"]{color:var(--gold)}
+.st[aria-pressed="true"]{color:var(--gold)}
 .stxt{color:var(--muted);font-size:.9rem;margin-top:2px;min-height:1.4em}
 #fbmore{text-align:left;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chipb{background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:40px;font:600 .86rem var(--body);cursor:pointer}
 .chipb[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .fbk textarea{width:100%;min-height:80px;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;resize:vertical}
-.pact{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pact .rq{margin:0;font-size:.85rem}
-.ds{font-size:1.5rem;min-width:36px;min-height:36px}
 input[type=time]{width:100%;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-size:16px;min-height:46px}
 .row2{align-items:end}
 .person[hidden]{display:none}
@@ -246,13 +243,27 @@ h2:focus{outline:none}
 .meline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .meline[hidden]{display:none}
 .meline b{color:var(--gold);font-weight:700;margin-right:4px}
-.people .open{display:block;width:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.people .go{display:block;margin-top:10px;color:var(--gold);font-weight:600;font-size:.9rem}
-.people .day,.people .dtext{display:block}
-.people .dtext{margin-top:4px;font-size:.95rem}
+.people .go{margin-top:8px;min-height:44px;text-decoration:none;font-size:.9rem}
+.people h3{font-weight:400;margin:0}
+.people h4{font:400 1rem var(--display);color:var(--gold);margin:14px 0 0}
+.people .day{font-size:.85rem;letter-spacing:0;text-transform:none}
+.people .step{color:var(--muted);font-size:.85rem}
+.people .why{font:400 1.25rem/1.35 var(--display);margin-top:10px}
+.fb3{margin-top:14px}
+.fb3 .chipb{min-height:44px}
+.people .ansmsg{color:var(--good);font-size:.9rem;min-height:1.5em}
+.topic{margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.topic label{text-transform:none;letter-spacing:0;font-size:.9rem}
 .state{font-size:.85rem;font-weight:700;color:var(--muted)}
 .state.ok{color:var(--good)}
 #pcard h2{color:var(--gold);font-size:1.5rem;overflow-wrap:anywhere}
+.own{margin-top:12px}
+.own textarea{width:100%;min-height:84px;background:var(--ink-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;resize:vertical}
+.own .check{align-items:flex-start;min-height:44px;margin-top:8px}
+.own .check input{margin-top:4px}
+.own .ovbtns{margin-top:8px}
+.help p{margin:0}
+.help p + p{margin-top:10px}
 </style></head><body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="app">
@@ -409,8 +420,9 @@ h2:focus{outline:none}
   <details class="card legal" id="adatok">
     <summary>Adatkezelési tájékoztató</summary>
     <p><b>Adatkezelő:</b> <span class="ctl">Polgár Norbert</span>, e-mail: <span class="ctlm">cicoapps@gmail.com</span>.</p>
-    <p><b>Regisztráció nélkül</b> semmilyen személyes adatot nem kezelünk: a születési dátumokat a készüléked számolja, nem küldjük el sehová. Névtelen használati statisztikát gyűjtünk (például hány eredményt néztek meg, melyik kapcsolattípust, hányan kattintottak a teljes elemzésre), és ha értékeled az eredményt, az értékelést és a megjegyzésedet. Ebben nincs név, dátum, e-mail-cím vagy IP-cím, és sütit sem használunk hozzá.</p>
-    <p><b>Regisztráció esetén</b> ezeket tároljuk: az e-mail-címedet (Google-belépésnél a Google-fiókod nevét is), a saját születési adataidat (dátum, és ha megadod, időpont és település), és akiket a körödhöz adsz: a kapcsolat típusát, a születési adataikat és a becenevet, ha megadsz ilyet. Az adatokat csak arra használjuk, hogy a köröd és a napi üzenetek működjenek. Másnak nem adjuk át, és reklámra nem használjuk.</p>
+    <p><b>Regisztráció nélkül</b> semmilyen személyes adatot nem kezelünk: a születési dátumokat a készüléked számolja, nem küldjük el sehová. Névtelen használati statisztikát gyűjtünk (például hány eredményt néztek meg, melyik kapcsolattípust, hányan kattintottak a teljes elemzésre, melyik napi üzenet vált be), és ha értékeled az eredményt, az értékelést és a megjegyzésedet. Ebben nincs név, dátum, e-mail-cím vagy IP-cím, és sütit sem használunk hozzá.</p>
+    <p><b>Regisztráció esetén</b> ezeket tároljuk: az e-mail-címedet (Google-belépésnél a Google-fiókod nevét is), a saját születési adataidat (dátum, és ha megadod, időpont és település), és akiket a körödhöz adsz: a kapcsolat típusát, a születési adataikat, a becenevet, ha megadsz ilyet, és ha megadod, azt is, mi foglalkoztat vele kapcsolatban (a választott témát vagy a saját mondatodat), és hányadik lépésnél tartasz. Az adatokat csak arra használjuk, hogy a köröd és a napi üzenetek működjenek. Másnak nem adjuk át, és reklámra nem használjuk.</p>
+    <p><b>A saját mondatod:</b> ha az „Egyéb” mezőbe írsz, a mondatot a köröd adatai között tároljuk. A témát a készüléked keresi meg hozzá, a szöveget ehhez nem küldjük el sehová. Az appban csak te látod; az adatkezelő az adatbázis kezelőjeként technikailag hozzáférhet, de nem használja másra. Ha listából választasz témát, a mondatod törlődik a körödből. Ha külön bejelölöd, a mondatot a kapcsolat típusával együtt, név és fiók nélkül a fejlesztőnek is elküldjük, hogy lássa, milyen téma hiányzik. Ezt később nem tudjuk hozzád kötni, ezért kérésre törölni sem. Nevet és egészségi vagy más érzékeny adatot ne írj bele.</p>
     <p><b>Jogalap:</b> a hozzájárulásod, amit a regisztrációnál adsz meg. Más emberek születési dátumát csak akkor add meg, ha ők nem bánják; nevet ne írj, becenév elég.</p>
     <p><b>Tárolás:</b> a Google Firebase szolgáltatásában. A köröd adatai az Európai Unióban (Frankfurt) lévő szerveren vannak, a belépéshez szükséges e-mail-címet a Google Firebase belépési szolgáltatása kezeli. Az adatokat addig őrizzük, amíg a fiókod megvan.</p>
     <p><b>Jogaid:</b> a fiókodat és minden adatodat bármikor törölheted a „Fiók → Fiók törlése” gombbal. Kérhetsz tájékoztatást vagy helyesbítést a fenti e-mail-címen. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH, naih.hu) fordulhatsz.</p>
@@ -619,51 +631,337 @@ try{(function(){
 const LOVE={"tűz-tűz":"Szenvedélyes, gyorsan fellobbanó vonzalom. A hétköznapokba is vigyetek kalandot, mert az unalom a legnagyobb ellenségetek.","föld-föld":"Lassan, de mélyen kötődtök. A testi közelség és a kis gesztusok, egy közös főzés vagy egy masszázs, többet mondanak minden szónál.","levegő-levegő":"Nálatok a vonzalom fejben kezdődik, egy jó beszélgetés már fél randi. Az érzelmeket is mondjátok ki, ne csak a gondolatokat.","víz-víz":"Intenzív, szinte telepatikus kötődés. A romantika természetes, csak ne zárkózzatok be kettesben a világ elől.","levegő-tűz":"Játékos, flörtölős szerelem, amiben mindig van egy kis szikra. A levegőjegy ötletei újra és újra lángra lobbantják a tűzjegyet.","föld-víz":"Gyengéd, gondoskodó szerelem. A vízjegy érzelmi mélységet ad, a földjegy biztonságot, ettől mindketten ki tudtok nyílni.","föld-tűz":"Az ellentétek erős kezdeti vonzalmat adnak. A tűz lendületet visz a föld életébe, a föld pedig türelemre tanítja a tüzet.","tűz-víz":"Gőzölgő, intenzív érzelmek. A szenvedély megvan, de a tűzjegynek gyengédebbnek, a vízjegynek nyíltabbnak kell lennie.","levegő-víz":"Romantikus, álmodozó páros. A vízjegy érzelmeket, a levegőjegy könnyedséget hoz. A kulcs, hogy egyikőtök se érezze magát magára hagyva.","föld-levegő":"A vonzalom kíváncsiságból születik. A földjegy érzékisége és a levegőjegy szellemessége meglepően jól kiegészítheti egymást."};
 const TALK={"tűz-tűz":"Egyenesen kimondjátok, amit gondoltok. A viták hevesek, de gyorsan elmúlnak. A lényeg, hogy egyikőtök se akarjon mindig nyerni.","föld-föld":"Kevés szóval is megértitek egymást. Vita ritkán van, de a makacsság miatt elhúzódhat. Kérdezzetek rá időben a sérelmekre.","levegő-levegő":"Órákig tudtok beszélgetni, és a vitákat okosan megbeszélitek. Csak ne vesszetek el az elemzésben, egy ponton dönteni is kell.","víz-víz":"A hallgatásból is értetek. Ha azt is kimondjátok, ami belül foglalkoztat, a kapcsolatotok még mélyebb lesz.","levegő-tűz":"Pörgő, szikrázó beszélgetések. Vitában a tűz hirtelen, a levegő racionális, ilyenkor egy rövid szünet sokat segít.","föld-víz":"Türelmesek vagytok egymással. A földjegy legyen kifejezőbb érzelmileg, a vízjegy pedig mondja ki konkrétan, mire van szüksége.","föld-tűz":"A tűz gyorsan reagál, a föld lassan dönt. Vitában a tűz tartson egy lélegzetnyi szünetet, a föld pedig ne zárkózzon el.","tűz-víz":"A tűz egyenessége megbánthatja az érzékeny vizet. Arról beszéljetek, mit éreztek, ne arról, mit csinált rosszul a másik.","levegő-víz":"A levegő logikával, a víz érzelmekkel érvel. Tanuljátok meg lefordítani egymás nyelvét, és a viták fele elmarad.","föld-levegő":"A föld tényeket, a levegő lehetőségeket lát. Vitában a levegőjegy legyen konkrétabb, a földjegy nyitottabb az új ötletekre."};
 const LONG={"tűz-tűz":"Akkor maradtok együtt, ha közös célt találtok, ami mindkettőtöket lelkesít: utazás, vállalkozás, közös projekt.","föld-föld":"Az egyik legstabilabb hosszú távú páros. Közös otthon, anyagi biztonság, család: ez nálatok természetes irány.","levegő-levegő":"Barátként és társként is jól működtök. Hosszú távon az számít, hogy a nagy döntéseket meg is tudjátok-e hozni, ne csak megbeszélni.","víz-víz":"Mély, tartós kötődés lehet, sok gondoskodással. Építsetek közös baráti kört is, hogy ne csak egymásból töltődjetek.","levegő-tűz":"Hosszú távon is izgalmas marad, ha szabadságot hagytok egymásnak. A rutin a legnagyobb próbatétel.","föld-víz":"Kiváló alap egy családhoz. Ha a nehéz időkben is beszéltek egymással, a kapcsolat az évekkel csak erősödik.","föld-tűz":"Akkor működik, ha elfogadjátok, hogy más a tempótok. Ha ez megvan, egymás legjobb kiegészítői lesztek.","tűz-víz":"Átalakító kapcsolat: egymás mellett mindketten sokat fejlődtök, és ez a közös fejlődés erős alapot ad.","levegő-víz":"Akkor tartós, ha a levegőjegy elköteleződik, a vízjegy pedig bízni tud. Egy közös kreatív hobbi sokat erősít.","föld-levegő":"Lassan épülő, de stabil kapcsolat lehet, ha a közös értékekre figyeltek, nem a különbségekre."};
-const DAY=["Ma a kis gesztusok számítanak: egy üzenet napközben többet ér egy nagy meglepetésnél.","Jó nap egy őszinte beszélgetésre. Kérdezd meg, mi foglalkoztatja mostanában.","Az energiátok ma élénk: tervezzetek közös programot, akár csak egy sétát.","Ma különösen megéri egy visszakérdezés: egy „hogy értetted?” sok félreértést megelőz.","Kedvező nap a közös tervezésre: nyaralás, otthon, közös jövő.","A türelem ma különösen meghálálja magát. Hagyj időt a másiknak.","Romantikus hangulat: egy közös vacsora vagy film ma többet jelent a szokásosnál.","Figyelj ma arra, amit a társad nem mond ki. A gesztusai többet elárulnak.","Jó nap egy régi vita lezárására. Egy bocsánatkérés ma könnyebben megy.","Adjatok egymásnak egy kis szabadságot: a külön töltött idő is erősíti a kötődést.","Nevessetek sokat ma: a humor most a legjobb kapocs köztetek.","Ma érdemes kifejezni a hálát. Mondd el neki, mit értékelsz benne."];
 const BOND={"tűz-tűz":"Lelkes, élénk kötődés: együtt sok energiátok van. Közös élmények tartják életben a kapcsolatot.","föld-föld":"Csendes, mély kötődés. A kis gesztusok, egy közös ebéd vagy egy segítő kéz többet mondanak minden szónál.","levegő-levegő":"Nálatok a kötődés beszélgetésekből épül. Az érzéseiteket is mondjátok ki, ne csak a gondolataitokat.","víz-víz":"Szinte szavak nélkül is érzitek egymást. Csak arra figyeljetek, hogy a rossz hangulat se ragadjon át egyikőtökről a másikra.","levegő-tűz":"Játékos, inspiráló kötődés. Egymás ötletei lendítenek előre mindkettőtöket.","föld-víz":"Gondoskodó, biztonságot adó kötődés. Az egyik érzelmi mélységet, a másik stabilitást hoz.","föld-tűz":"A tűz lendületet visz a föld életébe, a föld pedig türelemre tanítja a tüzet.","tűz-víz":"Erős érzelmek mindkét oldalon. A tűznek gyengédebbnek, a víznek nyíltabbnak érdemes lennie.","levegő-víz":"Az egyik érzelmeket, a másik könnyedséget hoz. A kulcs, hogy egyikőtök se érezze magát magára hagyva.","föld-levegő":"A kapcsolat kíváncsiságból épül: a föld gyakorlatiassága és a levegő szellemessége jól kiegészítheti egymást."};
 const FUT={"tűz-tűz":"Akkor a legerősebb a kapcsolatotok, ha van egy közös cél vagy élmény, ami mindkettőtöket lelkesít.","föld-föld":"Az egyik legstabilabb kapcsolat: az évek során egyre jobban számíthattok egymásra.","levegő-levegő":"Hosszú távon az számít, hogy a fontos dolgokat meg is tegyétek, ne csak megbeszéljétek.","víz-víz":"Mély, tartós kötődés lehet. Legyen mindkettőtöknek saját köre is, hogy ne csak egymásból töltődjetek.","levegő-tűz":"Hosszú távon is izgalmas marad, ha szabadságot hagytok egymásnak.","föld-víz":"Az évekkel csak erősödik, ha a nehéz időkben is beszéltek egymással.","föld-tűz":"Akkor működik igazán, ha elfogadjátok, hogy más a tempótok.","tűz-víz":"Átalakító kapcsolat: egymás mellett mindketten sokat fejlődtök.","levegő-víz":"Egy közös hobbi vagy rendszeres közös idő sokat erősít rajta.","föld-levegő":"Lassan épülő, de stabil kapcsolat, ha a közös értékekre figyeltek."};
-const DAY_N=DAY.map(t=>t.replace("Kedvező nap a közös tervezésre: nyaralás, otthon, közös jövő.","Kedvező nap a közös tervezésre: egy hétvégi program vagy egy régóta halasztott ügy.").replace("Romantikus hangulat: egy közös vacsora vagy film ma többet jelent a szokásosnál.","Ma egy közös étkezés vagy egy hosszabb beszélgetés többet jelent a szokásosnál.").replace("Figyelj ma arra, amit a társad nem mond ki.","Figyelj ma arra, amit nem mond ki."));
 
-/* ---------- Napi üzenet: a mai Hold állása a másik ember napjegyéhez képest ---------- */
-const INE={Kos:"a Kosban",Bika:"a Bikában",Ikrek:"az Ikrekben","Rák":"a Rákban","Oroszlán":"az Oroszlánban","Szűz":"a Szűzben","Mérleg":"a Mérlegben","Skorpió":"a Skorpióban",Nyilas:"a Nyilasban",Bak:"a Bakban","Vízöntő":"a Vízöntőben",Halak:"a Halakban"};
-const DMSG={
- harm:[
-  "Ma könnyebben megnyílik. Jó alkalom egy őszinte beszélgetésre, amit régóta halogatsz.",
-  "A mai égbolt kedvez nektek: egy közös nevetés most többet ér bármilyen tervnél.",
-  "Ma fogékony az új ötletekre. Ha valamit közösen szeretnél, most kérdezd meg.",
-  "Könnyed, jó energiájú nap köztetek. Egy váratlan üzenet ma mosolyt csal az arcára.",
-  "Ma ösztönösen ráhangolódtok egymásra. Figyeld a kis jeleket, sokat elárulnak.",
-  "A csillagok ma a bizalomnak kedveznek: amit most megosztasz vele, jó helyre kerül.",
-  "Ma szívesen segít. Ha elakadtál valamiben, nyugodtan fordulj hozzá.",
-  "Harmonikus nap: egy közös étkezés vagy séta ma különösen jólesik mindkettőtöknek."
- ],
- same:[
-  "Ma különösen érzékeny a hangulatokra. Egy kedves szó most sokat jelent neki.",
-  "A Hold ma az ő elemében jár: erősebben érzi magát, hagyd, hogy ő vezessen.",
-  "Ma jobban önmaga, mint máskor. Fogadd el a tempóját, és könnyű lesz a nap.",
-  "A mai Hold felerősíti a természetét. Ami ma fontos neki, azt komolyan gondolja.",
-  "Ma érdemes meghallgatni: olyat is elmondhat, amit máskor magában tart.",
-  "Erős belső energiájú nap számára. Egy elismerő mondat ma különösen jólesik neki.",
-  "Ma a megszokott dolgokban talál biztonságot. Egy közös szokás most összeköt."
- ],
- tense:[
-  "Ma kicsit feszültebb lehet. Ne vedd magadra, ha rövidebbek a válaszai.",
-  "A mai Hold próbára teszi a türelmét. Egy kis tér és nyugalom most többet segít a szavaknál.",
-  "Ma könnyebben félreérthetitek egymást. Kérdezz vissza, mielőtt következtetést vonsz le.",
-  "Fáradtabb nap lehet számára. Egy apró gondoskodás, egy tea vagy egy kérdés, hogy van, csodát tesz.",
-  "Ma nem a nagy döntések napja köztetek. Halaszd holnapra, ami vitát szülhet.",
-  "A csillagok ma lassításra intenek. Ha feszült a hangulat, egy közös séta sokat old.",
-  "Ma a saját gondolataiba merülhet. Ne erőltesd a beszélgetést, este könnyebb lesz."
- ]
+/* ---------- A napi üzenetek szövegei ----------
+   Csak szöveg van itt, bármelyik mondat szabadon átírható.
+   A bolygó mondja meg, miről szól a nap: sun = figyelem, elismerés; moon = érzések; mercury = beszélgetés;
+   venus = kedvesség, közös idő; mars = tettek, mozgás.
+   A visszajelzés a szöveg helyét jegyzi meg (pl. par-moon-2). Ezért új szöveget a lista végére írj, ne közé. */
+const NAPI={
+ // Főmondat. "o": az ő bolygóját érinti a mai ég, "te": a tiédet. Bármelyik alatti tetthez illenie kell.
+ ok:{
+  o:{
+   sun:["Ma ő van a középpontban.","Ma különösen jólesik neki, ha észreveszik."],
+   moon:["Ma könnyebben beszél arról, amit érez.","Ma a szokásosnál érzékenyebb a hangulatokra, a jókra is."],
+   mercury:["Ma szívesen beszélget, ha van, aki figyel.","Ma jólesik neki, ha a véleményét kérdezik."],
+   venus:["Ma egy kedves mondat sokáig megmarad benne.","Ma jobban hallja a kedves szót."],
+   mars:["Ma többet ér egy elintézett ügy, mint egy hosszú beszélgetés.","Ma a tettek közelebb visznek hozzá, mint a szavak."]
+  },
+  te:{
+   sun:["Ma különösen sokat számít, ha te figyelsz rá.","Ma könnyebben észreveszed benne azt, ami jó."],
+   moon:["Ma könnyebben ráérzel, mire van szüksége.","Ma jobban észreveszed a finom jeleket."],
+   mercury:["Ma könnyebben megtalálod a jó szavakat.","Ma jókor jönnek a jó kérdéseid."],
+   venus:["Ma könnyebben megmutatod, hogy fontos neked.","Ma könnyen jön belőled a kedvesség."],
+   mars:["Ma könnyebben belevágsz abba, amit halogattál.","Ma van erőd tenni is valamit, nem csak gondolni rá."]
+  },
+  // Kisgyereknél (4 év alatt) és gyereknél (4–17 év) ezek lépnek az "o" helyére.
+  kicsi:{
+   sun:["Ma különösen élvezi, ha rá figyelsz."],moon:["Ma közelebb lehet a síráshoz és a nevetéshez is."],mercury:["Ma minden hangra és szóra kíváncsi."],
+   venus:["Ma a nyugodt összebújás esik jól neki."],mars:["Ma mozognia kell, sok az energiája."]
+  },
+  gyerek:{
+   sun:["Ma szívesen van a középpontban."],moon:["Ma közelebb lehet a síráshoz és a nevetéshez is."],mercury:["Ma szívesen magyaráz, ha van, aki figyel."],
+   venus:["Ma jobban hallja a kedves szót."],mars:["Ma mozognia kell, ülve nehezebb beszélgetni vele."]
+  },
+  // Amikor a mai ég egyikőtök képletét sem érinti szorosan.
+  csend:["Csendes nap van az égen. Ilyenkor a kis dolgok számítanak.","Ma semmi nem sürget titeket. Jó nap egy apróságra."]
+ },
+
+ // [mit tegyél ma, mit kérdezz meg]. A kérdés elhagyható.
+ tett:{
+  par:{
+   sun:[["Mondj neki egy dolgot, amit mostanában jól csinált. Ne általánosat, hanem egy napot vagy egy helyzetet.","Mire vagy mostanában büszke, amit talán észre sem vettem?"],
+    ["Ma ő választ filmet, ételt, útvonalat. Te csak annyit mondj: benne vagyok.","Mi az, amit régóta szeretnél, de mindig elmarad?"],
+    ["Dicsérd meg valaki más előtt, úgy, hogy ő is hallja.","Mikor érezted utoljára, hogy igazán melletted állok?"]],
+   moon:[["Tegyétek le a telefont húsz percre, és hagyd, hogy ő beszéljen többet.","Mikor örültél idén a legjobban annak, hogy ott vagyok?"],
+    ["Ha mesél valamiről, ne adj tanácsot. Csak annyit kérdezz: és az milyen volt?","Mi volt ma a legnehezebb, és mi a legjobb?"],
+    ["Öleld meg ma egy kicsit hosszabban, mint szoktad.","Mitől érzed magad mellettem biztonságban?"]],
+   mercury:[["Írj neki napközben egy üzenetet, ami nem teendőről szól.","Min gondolkodtál ma, amit még nem mondtál el?"],
+    ["Kérd ki a véleményét valamiről, amiben te bizonytalan vagy, és tényleg vedd figyelembe.","Te mit tennél a helyemben?"],
+    ["Mielőtt válaszolsz neki, mondd vissza egy mondatban, hogyan értetted.","Van valami, amit mostanában félreértettem?"]],
+   venus:[["Írj neki három mondatot papírra, és hagyd ott, ahol meg fogja találni.","Mit mondtam neked valaha, amire szívesen emlékszel?"],
+    ["Készítsd el neki azt az italt vagy ételt, amit szeret, kérés nélkül.","Mi az az apróság, ami mindig jólesik neked?"],
+    ["Beszéljetek meg egy estét, amikor csak ketten vagytok, és írjátok be a naptárba.","Ha kapnánk egy szabad estét, mire költenéd?"]],
+   mars:[["Végy le a válláról egy dolgot, amit ma ő csinálna. Csak akkor szólj róla, amikor már kész.","Mi az, amit ma a legszívesebben kihagynál?"],
+    ["Menjetek egyet ketten, akár csak a sarokig és vissza.","Hova mennél el velem most azonnal?"],
+    ["Fejezz be egy dolgot otthon, amit régen megígértél.","Melyik házimunkát adnád át a legszívesebben?"]]
+  },
+  kicsi:{
+   sun:[["Tíz percig csak nézd, mit csinál, és mondd ki hangosan, amit látsz."],["Tapsolj meg vele együtt egy olyan apróságot, amit ma egyedül csinált."]],
+   moon:[["Ha sír, először csak vedd közel, és beszélj halkan. A megoldás ráér."],["Lassítsátok le az esti rutint öt perccel."]],
+   mercury:[["Olvassatok el egy mesét kétszer egymás után, ugyanúgy."],["Nevezd meg neki séta közben, amit láttok."]],
+   venus:[["Énekelj neki valamit, amit te is gyerekként hallottál."],["Bújjatok össze tíz percre, telefon nélkül."]],
+   mars:[["Menjetek ki ma akkor is, ha csak negyedóra jut rá."],["Építsetek akadálypályát párnákból, és hagyd, hogy ő menjen elöl."]]
+  },
+  gyerek:{
+   sun:[["Adj neki egy igazi feladatot az estéből, például ő felel a zenéért vagy a terítésért.","Mit próbálnál ki, amit eddig még nem lehetett?"],
+    ["Azt dicsérd, amit csinált, ne azt, amilyen: „láttam, hogy háromszor is újrakezdted”.","Mire vagy mostanában büszke, amit én talán észre sem vettem?"],
+    ["Ma ő döntsön egy olyan dologban, amiben általában te szoktál.","Ha egy napig te lennél a szülő, mit csinálnál másképp?"]],
+   moon:[["Ha duzzog, nem kell megoldanod. Elég, ha mellé ülsz, és megvárod, amíg ő szólal meg.","Szeretnéd, hogy segítsek, vagy csak hallgassalak meg?"],
+    ["Mesélj el neki egy helyzetet, amikor annyi idős voltál, mint ő, és elszomorodtál.","Volt ma olyan, ami rosszul esett?"],
+    ["Lefekvés előtt maradj nála öt perccel tovább.","Mi volt ma a legjobb pillanatod?"]],
+   mercury:[["Kérdezz rá a kedvenc játékára, és hallgasd tíz percig. Ne javítsd ki.","Mi benne a legnehezebb?"],
+    ["Kérd meg, hogy tanítson meg neked valamit, amit ő jobban tud.","Hogyan jöttél rá, hogyan kell ezt csinálni?"],
+    ["A „milyen volt a napod?” helyett ma kérdezz valami konkrétat.","Kivel nevettél ma a legnagyobbat?"]],
+   venus:[["Csináljatok együtt valamit tizenöt percig, és hagyd, hogy ő legyen a főnök.","Mit csináljunk legközelebb is így?"],
+    ["Rejts el neki egy rövid, kedves cetlit a táskájában vagy a párnája alatt.","Mit szeretsz a legjobban abban, ahogy együtt vagyunk?"],
+    ["Főzzetek vagy süssetek ma valamit közösen, akkor is, ha rendetlenség lesz.","Melyik étel legyen a mi különlegességünk?"]],
+   mars:[["Menjetek ki fél órára, és csak séta közben kérdezz.","Mi volt a legviccesebb az elmúlt napokban?"],
+    ["Hívd ki egy gyors versenyre, amiben jó esélye van nyerni.","Miben szeretnél erősebb vagy gyorsabb lenni?"],
+    ["Javítsatok meg vagy rakjatok össze együtt valamit otthon.","Mit építenél, ha bármit lehetne?"]]
+  },
+  szulo:{
+   sun:[["Köszönj meg neki egy konkrét dolgot, amit gyerekként természetesnek vettél.","Mire vagy a legbüszkébb abból, amit felépítettél?"],
+    ["Meséld el neki, mit tanultál tőle, amit ma is használsz.","Te kitől tanultad a legtöbbet?"],
+    ["Hívd fel, és ezúttal ne magadról mesélj, hanem róla kérdezz.","Mi az, amit mostanában szívesen csinálsz?"]],
+   moon:[["Küldj neki egy régi közös képet, és írd mellé, mi jut eszedbe róla.","Mi történt azon a napon, amikor ez a kép készült?"],
+    ["Ha panaszkodik, ma ne javasolj semmit. Csak annyit mondj: ez tényleg nehéz lehet.","Mi segít neked ilyenkor?"],
+    ["Mondd el neki, hogy gondoltál rá, és azt is, miről jutott eszedbe.","Mi volt neked a legnehezebb, amikor kicsi voltam?"]],
+   mercury:[["Kérj tőle egy receptet vagy egy tanácsot, amit tényleg használni fogsz.","Te hogyan oldottad meg ezt, amikor annyi idős voltál, mint én?"],
+    ["Hívd fel ma, akár csak két percre, különösebb ok nélkül.","Mi újság nálad, amit még nem meséltél?"],
+    ["Kérdezz rá egy családi történetre, amit csak félig ismersz, és írd le magadnak.","Hogyan ismerkedtek meg a nagyszüleim?"]],
+   venus:[["Beszéljetek meg egy napot, amikor találkoztok. Írd be a naptárba, amíg vonalban van.","Mit csinálnál szívesen velem, csak mi ketten?"],
+    ["Vigyél vagy küldj neki egy apróságot, amit szeret, alkalom nélkül.","Minek örültél utoljára igazán?"],
+    ["Hallgassatok meg együtt egy dalt az ő fiatalságából, akár telefonon át.","Hol hallottad ezt először?"]],
+   mars:[["Intézz el helyette egy apróságot: egy időpontot, egy telefonbeállítást vagy egy bevásárlást.","Mi az az apróság otthon, ami régóta bosszant?"],
+    ["Menjetek együtt egy kört, vagy ha messze van, sétálj te is, amíg beszéltek.","Merre szoktál mostanában sétálni?"],
+    ["Fejezz be valamit, amit megígértél neki, és szólj, hogy kész.","Miben jönne jól egy kis segítség a héten?"]]
+  },
+  kozel:{
+   sun:[["Írd meg neki, miben számíthatsz rá mindig. Egy konkrét példával.","Mire vagy mostanában büszke?"],
+    ["Kérdezz rá arra, ami neki most fontos, és ma ne tereld magadra a szót.","Hogy áll az, amin mostanában dolgozol?"],
+    ["Mondd el neki, mit csodálsz benne. Elég egyetlen mondat.","Miben változtál szerinted az utóbbi években?"]],
+   moon:[["Kérdezd meg, hogy van, és ha azt mondja, jól, kérdezd meg még egyszer.","És igazából hogy vagy?"],
+    ["Idézz fel egy közös emléket, amin mindketten nevettetek.","Te mire emlékszel abból a napból?"],
+    ["Ha elmond valami nehezet, ne vigasztald rögtön. Köszönd meg, hogy elmondta.","Miben tudnék most melletted lenni?"]],
+   mercury:[["Küldj neki egy cikket, dalt vagy képet, amiről ő jutott eszedbe, és írd meg, miért.","Mi az, amit mostanában láttál vagy hallottál, és megmutatnád?"],
+    ["Üzenet helyett ma küldj hangüzenetet, vagy hívd fel.","Mi történt veled, amióta utoljára beszéltünk?"],
+    ["Kérj tőle tanácsot valamiben, amihez ért.","Te hogyan kezdenél neki?"]],
+   venus:[["Javasolj egy konkrét napot és helyet, ahol találkoztok. Ne azt írd, hogy majd valamikor.","Mit szeretnél velem megint megcsinálni?"],
+    ["Köszönj meg neki valamit, ami régen történt, de azóta is emlékszel rá.","Kinek köszönnél meg valamit szívesen?"],
+    ["Lepd meg egy aprósággal, amit csak ti ketten értetek.","Melyik közös történetünket meséled a legtöbbször?"]],
+   mars:[["Ajánlj fel neki egy óra segítséget egy konkrét dologban.","Mi az, amit régóta halogatsz?"],
+    ["Hívd el mozogni: egy séta vagy egy bringázás is elég.","Mit próbálnál ki velem, amit még sosem csináltunk?"],
+    ["Ha tartozol neki valamivel, egy könyvvel vagy egy válasszal, ma rendezd.","Van valami, amit elfelejtettem?"]]
+  },
+  munka:{
+   sun:[["Mondd el neki, mi volt hasznos abból, amit mostanában csinált. Legyen konkrét.","Melyik részére vagy a legbüszkébb?"],
+    ["Említsd meg mások előtt, miben segített neked.","Mi az, amiben szívesen kipróbálnád magad?"],
+    ["Hagyd, hogy ma ő mondja el először, mit gondol.","Te hogyan csinálnád?"]],
+   moon:[["Mielőtt a tárgyra térsz, kérdezd meg, hogy van, és várd meg a választ.","Milyen heted van?"],
+    ["Ha feszültnek látod, ajánlj neki egy kávét, ne tanácsot.","Mi könnyítené meg most a napodat?"],
+    ["Vedd észre, ha sok van rajta, és mondd ki, hogy látod.","Mi az, ami most a legtöbb energiádat viszi?"]],
+   mercury:[["Egy hosszú üzenet helyett ma beszéljétek meg élőben, öt percben.","Mi az, amit eddig nem írtam le elég világosan?"],
+    ["Kérd ki a véleményét valamiben, mielőtt eldöntöd.","Mit látsz ebben, amit én nem?"],
+    ["Foglald össze egy mondatban, miben maradtatok, és kérdezd meg, ő is így érti-e.","Te is így emlékszel, vagy kimaradt valami?"]],
+   venus:[["Köszönj meg neki egy apróságot, amit mások talán észre sem vettek.","Kinek szoktál te szívesen segíteni?"],
+    ["Hívd meg egy kávéra vagy egy rövid beszélgetésre, amely nem feladatokról szól.","Mivel töltöd a legszívesebben a szabadidődet?"],
+    ["Vigyél magaddal egy kis finomságot, és kínáld meg vele.","Mi az, amitől jobban indul a napod?"]],
+   mars:[["Fejezz be ma valamit, amire ő vár, és szólj neki, hogy kész.","Mire van még szükséged tőlem?"],
+    ["Végy át tőle egy apró feladatot, ha látod, hogy torlódik nála.","Mi az, ami a leginkább feltart?"],
+    ["Oldjatok meg együtt egy régóta húzódó apróságot. Szánjatok rá tizenöt percet.","Melyikkel kezdjük?"]]
+  }
+ },
+
+ // Pihenőnap: feszült az ég, ezért ma nincs tennivaló. [főmondat, biztatás]
+ piheno:{
+  o:{
+   sun:["Ma lehet, hogy több térre van szüksége.","Ha ma rövidebben válaszol, nem kell rögtön az okát keresned. Holnap is ráértek."],
+   moon:["Ma közelebb lehet hozzá a rosszkedv.","Nem kell megoldanod. Elég, ha ott vagy, és megvárod, amíg ő szólal meg."],
+   mercury:["Ma könnyű félreérteni egymást.","Ha furcsán hangzik valami, amit mond vagy ír, ne válaszolj rá rögtön. Várj vele estig."]
+  },
+  te:{
+   sun:["Ma hamarabb elfáradhatsz, mint máskor.","Nem kell többet adnod, mint amennyi ma van benned. Elég, ha jelen vagy."],
+   moon:["Ma te lehetsz az érzékenyebb kettőtök közül.","Ne akarj ma mindent megbeszélni. Ami most nagynak tűnik, holnap is ráér."],
+   mercury:["Ma könnyebben kicsúszik egy elhamarkodott mondat.","Ha valami nagyon kikívánkozik, írd le magadnak, és nézd meg újra holnap."]
+  },
+  kicsi:["Ma mindketten nyűgösebbek lehettek.","Ma nem kell programot kitalálnod. Elég, ha közel vagytok egymáshoz."]
+ },
+
+ /* „Mi foglalkoztat most vele kapcsolatban?” A kulcsot (turelem, ido stb.) ne írd át, mert azt mentjük el.
+    kinek: melyik kapcsolatnál választható. piheno: ezt írjuk pihenőnapon. lepesek: [cím, mit tegyél ma, mit kérdezz meg].
+    szavak: ha valaki a saját szavaival írja le, ezekről ismerjük fel a témát. Szókezdetek ékezet nélkül; a $ végű csak egész szóként számít. */
+ temak:{
+  turelem:{n:"Több türelem",szavak:["turel","ideges","felidegesit","kiabal","ordit","duhos","duhit","lassu","siet","surget","idegesit","felkap","hiszti","kiakaszt"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne akarj javítani semmit. Elég, ha nem sietsz.","Ma nincs feladat. Ha elfogy a türelmed, menj ki egy percre, és kezdd újra."],
+   lepesek:[["Vedd észre, mikor fogy el","Figyeld meg, melyik helyzetben leszel türelmetlen vele. Ma még ne változtass semmin.","Mikor érzed úgy, hogy sürgetlek?"],
+    ["Adj neki három másodpercet","Mielőtt válaszolsz neki, számolj el magadban háromig.","Befejezted, vagy mondanál még valamit?"],
+    ["Hagyd a saját tempójában","Válassz egy dolgot, amit lassabban csinál, mint te, és ma ne szólj bele.","Hogyan szereted ezt csinálni?"],
+    ["Kérj, ne sürgess","Ha ma kell tőle valami, a „siess” helyett mondj egy időpontot.","Mennyi idő kell hozzá?"],
+    ["Engedj el egy apróságot","Válassz egy apróságot, ami zavar, és ma hagyd szó nélkül.","Van valami, amit én csinálok, és téged zavar?"],
+    ["Vedd észre, mi lett könnyebb","Mondj neki egy helyzetet az elmúlt napokból, amikor jó volt együtt, sietség nélkül.","Te mit vettél észre rajtam mostanában?"]]},
+  ido:{n:"Több közös idő",szavak:["keves ido","nincs ido","nincs ra ido","kozos ido","kozos program","egyutt lenni","dolgozik","sokat dolgoz","telefonoz","telefonjat","telefonja$","ritkan talalk","keveset talalk","elfoglalt","nem er ra"],kinek:["par","gyerek","szulo","kozel"],
+   piheno:["Ma nem kell program. Elég egy rövid jelzés, hogy gondolsz rá.","Ma az is elég, ha egy helyiségben vagytok, vagy küldesz neki egy szívet."],
+   lepesek:[["Találj tíz percet","Adj neki ma tíz olyan percet, amikor nincs a kezedben telefon. Ha távol van, hívd fel.","Mi volt ma a legjobb a napodban?"],
+    ["Kapcsolódj be abba, ami az övé","Csatlakozz ahhoz, amit amúgy is csinál, vagy kérdezz róla.","Mi köti le mostanában a figyelmedet?"],
+    ["Legyen egy visszatérő pont","Válasszatok egy heti időpontot, ami csak a tiétek. Húsz perc is elég.","Melyik nap lenne neked a legjobb?"],
+    ["Próbáljatok ki valami újat","Válasszatok közösen valamit, amit együtt még sosem csináltatok. Lehet egy étel vagy egy útvonal is.","Mit próbálnál ki velem?"],
+    ["Idézzetek fel egy jó napot","Keress elő egy közös képet, és mutasd meg neki.","Mi volt azon a napon a legjobb?"],
+    ["Tegyétek be a naptárba","Írjátok be a következő közös programot, nappal és órával.","Minek örülnél a legjobban?"]]},
+  beszelgetes:{n:"Egy nehéz beszélgetés",szavak:["megbeszel","elmondani","elmondjam","szoba hoz","beszelni vele","beszelnem","bevall","nem merem","hogyan mondjam","kimondani","nem hallgat","nem figyel ram"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne kezdj bele. Ha nagyon feszít, írd le magadnak, és hagyd holnapra.","Ma nem kell semmit eldöntened. Attól, hogy vársz vele, még nem adtad fel."],
+   lepesek:[["Tisztázd magadban","Írd le magadnak egy mondatban, minek kellene másképp lennie. Neki ma még nem kell szólnod.",""],
+    ["Kérj tőle jó időpontot","Ne este tízkor és ne indulás előtt hozd szóba. Előbb csak időpontot kérj.","Szeretnék veled beszélni valamiről. Mikor lenne jó neked?"],
+    ["Kezdd magaddal","Készítsd elő az első mondatodat úgy, hogy rólad szóljon: „nekem nehéz, amikor…”.",""],
+    ["Előbb hallgasd meg","Ha neki is jó, ma beszéljetek. Az első öt percben csak hallgasd, és ne védekezz.","Te hogyan látod ezt?"],
+    ["Egyezzetek meg egy apróságban","Válasszatok egyetlen dolgot, amit egy hétig kipróbáltok.","Mi lenne az első lépés, ami neked is belefér?"],
+    ["Köszönd meg neki","Mondd el, hogy jólesett, hogy beszélt veled, akkor is, ha nem oldódott meg minden.","Maradt még benned valami?"]]},
+  kibekules:{n:"Kibékülés vita után",szavak:["veszek","osszevesz","vita","vitaz","vitat","bekul","kibekul","megbant","megsert","haragsz","harag","bocsanat","megbocsat","duzzog","nem szol hozzam","nem beszelunk"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne térj vissza a vitára. Egy nap csend is segíthet lehiggadni.","Ma elég, ha nem mélyül tovább. A többi ráér."],
+   lepesek:[["Várd meg, amíg lehiggadsz","Ma ne az igazadat keresd. Írd le magadnak, mi fájt a legjobban, és mit szeretnél helyette.",""],
+    ["Nézd meg az ő szemével","Írd le egy mondatban, ő mit érezhetett közben. Nem kell egyetértened vele.",""],
+    ["Tedd meg az első lépést","Küldj neki egy rövid, kedves jelzést, amiben nincs szó a vitáról.","Beszélünk róla, ha már mindketten nyugodtabbak vagyunk?"],
+    ["Kérj bocsánatot a te részedért","Mondd ki azt az egy dolgot, amit te csinálnál másképp. Ne tedd hozzá, hogy „de te is”.","Mi esett neked a legrosszabbul?"],
+    ["Beszéljétek meg a következőt","Találjatok ki egy jelet vagy egy szót, amivel bármelyikőtök szünetet kérhet.","Mi segítene, hogy legközelebb ne fajuljon el?"],
+    ["Zárjátok le valami jóval","Csináljatok együtt valami egyszerűt, ami mindkettőtöknek jólesik, és ma ne hozd elő a vitát.","Van még valami, amit nem mondtál el?"]]},
+  tavolsag:{n:"Eltávolodtunk egymástól",szavak:["eltavolod","tavol","elhideg","hideg","kozony","kozelebb","elmarad","kihul","mar nem olyan","nem keres","nem hiv","ritkan beszel","elmulik","idegen","megszakad"],kinek:["par","gyerek","szulo","kozel"],
+   piheno:["Ma ne mérd, ki keresi többet a másikat. Holnap folytatjátok.","Ma nem kell közelebb lépned. Elég, ha nem lépsz hátrébb."],
+   lepesek:[["Emlékezz, mi kötött össze","Írj le három dolgot, amit szerettél abban, ahogy régen együtt voltatok.",""],
+    ["Küldj egy apró jelet","Írj vagy mondj neki egy mondatot arról, miről jutott ma eszedbe. Ne várj rá választ.","Te emlékszel még erre?"],
+    ["Kérdezz a mostani életéről","Ma úgy kérdezd, mintha most ismernéd meg. Tedd félre, amit biztosra veszel róla.","Mi változott nálad mostanában, amiről nem tudok?"],
+    ["Mondd ki, hogy hiányzik","Mondd el neki egyszerűen, szemrehányás nélkül, hogy hiányzik a közelsége.","Neked hiányzik valami abból, ahogy régen volt?"],
+    ["Hozzatok vissza egy régi szokást","Válassz egy apróságot, amit régen együtt csináltatok, és hívd meg rá.","Melyik közös szokásunkat hoznád vissza?"],
+    ["Találjatok új ritmust","Beszéljétek meg, milyen gyakran esne jól keresni egymást. Legyen kevés, de tartható.","Neked mi lenne a jó?"]]},
+  bizalom:{n:"A bizalom építése",szavak:["bizalom","bizalm","megbiz","bizni","nem bizom","bizz","hazud","hazug","atver","becsap","megcsal","felteken","titkol","gyanak","megcsalt"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma ne keress bizonyítékot semmire. A bizalom lassan nő.","Ma elég, ha betartod, amit megígértél. Többet nem kell tenned."],
+   lepesek:[["Nevezd meg, mi hiányzik","Írd le egy mondatban, miben szeretnél jobban bízni benne. Legyen konkrét, ne általános.",""],
+    ["Kezdd egy kis ígérettel","Ígérj meg neki valami aprót, és még ma tartsd be.","Miben számíthatnál rám jobban?"],
+    ["Mondj el valamit magadról","Ossz meg vele egy olyan gondolatot, amit általában magadban tartasz.","Van valami, amit nehéz nekem elmondanod?"],
+    ["Kérdezz, ne feltételezz","Ha ma valami furcsa, kérdezz rá nyugodtan, mielőtt magadban eldöntöd, mi történt.","Elmeséled, hogy történt?"],
+    ["Beszéljétek meg, mi segít","Mondj egy dolgot, amitől biztonságban érzed magad, és kérdezd meg, neki mi az.","Mitől érzed, hogy bízom benned?"],
+    ["Vedd észre, ami már működik","Mondj neki egy helyzetet az elmúlt napokból, amikor számíthattál rá.","Te mikor érezted, hogy számíthatsz rám?"]]},
+  hatar:{n:"Határok meghúzása",szavak:["hatar","nemet mond","beleszol","iranyit","kihasznal","tul sokat ker","raszak","ramtelepsz","ram telepsz","nem hagy beken","kritizal","elvar","kontroll","turhetetlen","uralkod","parancsol"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma nem kell megvédened semmit. Ha kérnek valamit, mondhatod, hogy holnap válaszolsz.","Ma elég, ha észreveszed, mi fáraszt. Lépni ráérsz később."],
+   lepesek:[["Vedd észre, hol sok","Figyeld meg, mikor mondasz igent úgy, hogy közben nemet szeretnél. Ma még csak vedd észre.",""],
+    ["Fogalmazd meg egy mondatban","Írd le, mit szeretnél másképp, így kezdve: „nekem az lenne jó, ha…”.",""],
+    ["Kérj időt","Ha ma kér valamit, ne válaszolj azonnal. Mondd azt, hogy átgondolod, és mikor szólsz.","Meddig kell tudnod?"],
+    ["Mondj egy kis nemet","Válassz egy apró kérést, amire most nem jut erőd, és mondj rá kedvesen, röviden nemet. Nem kell magyarázkodnod.",""],
+    ["Mondd ki, mi fontos neked","Mondd el neki nyugodtan azt a mondatot, amit a második lépésben leírtál.","Neked mi az, amiben több teret szeretnél?"],
+    ["Tarts ki kedvesen","Ha visszacsúszik a régi szokás, mondd el még egyszer ugyanazt, ugyanolyan nyugodtan.","Miben egyezzünk meg, hogy mindkettőnknek jó legyen?"]]},
+  tamasz:{n:"Nehéz időszaka van",szavak:["beteg","gyasz","meghalt","elvesztett","szomoru","depress","szorong","stressz","kimerul","nehez idosz","munkanelkul","elvesztette","kirug","korhaz","segitsek","segiteni","tamogat","vigasztal","maga alatt","rossz passz","kieg","banatos","faradt"],kinek:["par","gyerek","szulo","kozel","munka"],
+   piheno:["Ma nem kell felvidítanod. Elég, ha tudja, hogy ott vagy.","Ma te is pihenj. Akkor tudsz támasz lenni, ha neked is marad erőd."],
+   lepesek:[["Csak legyél ott","Jelezd neki, hogy gondolsz rá, és nem kell válaszolnia.",""],
+    ["Kérdezd meg, mi esne jól","Ne találd ki helyette. Kérdezd meg, és fogadd el, ha azt mondja, semmi.","Most inkább meghallgassalak, segítsek, vagy hagyjalak pihenni?"],
+    ["Végy le róla egy terhet","Ajánlj fel egy konkrét, apró segítséget. A „szólj, ha kell valami” helyett mondd meg, mit és mikor tudsz megtenni.","Jó lenne, ha ezt ma megcsinálnám helyetted?"],
+    ["Hallgasd meg tanács nélkül","Ha beszélni szeretne róla, ma ne javasolj megoldást. Ismételd vissza, amit hallottál.","Mi a legnehezebb benne?"],
+    ["Hozz egy kis könnyebbséget","Csináljatok vagy küldj neki valamit, aminek semmi köze a gondhoz.","Mitől lenne ma egy kicsit könnyebb a napod?"],
+    ["Ne tűnj el később sem","Írd be a naptáradba, hogy egy hét múlva is rákérdezel. Ha hosszabb ideje nincs jól, segíts neki szakembert keresni.","Van most valaki, akivel erről beszélni tudsz?"]]}
+ },
+
+ /* Saját szavakkal leírt gond. A veszely szavainál nem adunk feladatot, hanem segítő számokat mutatunk. */
+ sajat:{
+  n:"Egyéb, leírom",
+  talalt:"Ehhez ez a témánk áll a legközelebb: ",
+  nincs:"Ehhez még nincs kész témánk, ezért most a napi üzenet jön. Ha a listából valamelyik mégis illik rá, választhatod azt.",
+  veszely:["bantalmaz","megutott","megutni","megut$","megver","megvert","ver$","vernek$","veri$","megpofoz","eroszak","fojtogat","molesztal","zaklat","fenyeget","felek tole","rettegek","megol","ongyilk","meghalni","nem akar elni","nem akarok elni","vagdos","vagdal","kart tesz magaban","kart tenni"],
+  segitseg:["Amit írtál, az komolyabb annál, mint amiben egy app segíteni tud. Nem kell egyedül megoldanod.","Közvetlen veszélyben: 112. Ha bántanak: 116-006, ingyenes, éjjel-nappal. Ha nagyon nehéz lelkileg: 116-123, 24 év alatt 116-111, mindkettő ingyenes."]
+ },
+
+ // Gombok és a rájuk adott válasz.
+ gomb:{igen:"Megtettem",jo:"Jólesett",nem:"Ma nem",masik:"Nem ránk illik"},
+ valasz:{igen:"Szuper. Holnap új üzenet vár.",jo:"Örülünk. Holnap új üzenet vár.",nem:"Rendben, holnap jön egy másik.",masik:"Köszönjük, ebből tanulunk."},
+ valaszLepes:{igen:"Szuper. Holnap jöhet a következő lépés.",nem:"Rendben, ez a lépés megvár.",masik:"Rendben, ezt kihagyjuk. Holnap jön a következő."},
+ valaszVege:"Szuper, a végére értél a lépéseknek."
 };
-function todayMoon(){const t=new Date();const d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
-  return SIGNS[sIdx(norm(Astronomy.EclipticGeoMoon(Astronomy.MakeTime(localToUtc(d,"12:00","Europe/Budapest"))).lon))]}
+
+/* ---------- Napi üzenet: a mai ég a kettőtök képletéhez képest. A szövegek: napi-szovegek.js ---------- */
+const INE={Kos:"a Kosban",Bika:"a Bikában",Ikrek:"az Ikrekben","Rák":"a Rákban","Oroszlán":"az Oroszlánban","Szűz":"a Szűzben","Mérleg":"a Mérlegben","Skorpió":"a Skorpióban",Nyilas:"a Nyilasban",Bak:"a Bakban","Vízöntő":"a Vízöntőben",Halak:"a Halakban"};
+const VELE={o:{sun:"Napjával",moon:"Holdjával",mercury:"Merkúrjával",venus:"Vénuszával",mars:"Marsával"},te:{sun:"Napoddal",moon:"Holdaddal",mercury:"Merkúroddal",venus:"Vénuszoddal",mars:"Marsoddal"}};
+const KIE={par:"a párod",gyerek:"a gyereked",szulo:"a szülőd",testver:"a testvéred",barat:"a barátod",munkatars:"a munkatársad",egyeb:"az ő"};
+const ALL={c:"együtt áll",h:"jó szögben áll",t:"feszült szögben áll",o:"szemben áll"};
+let NAP_ELTOLAS=0; // csak a próbaváltozat lépteti
+const DAYMS=864e5,CIKLUS=84;
+function nowD(){const d=new Date();d.setDate(d.getDate()+NAP_ELTOLAS);return d}
+function dayStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){return dayStr(nowD())}
+function dayNum(s){return Date.parse(s+"T00:00:00Z")/DAYMS}
 function hashStr(s){let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
-function dailyFor(person,B,rt){
-  const m=todayMoon(),sb=SIGNS[sIdx(B.sun)],pool=DMSG[elClass(m.e,sb.e)];
-  const now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),h=hashStr(person.id);
-  const extra=(rt==="par"?DAY:DAY_N)[(doy+h)%DAY.length];
-  return {moon:"Ma a Hold "+INE[m.n]+" jár.",text:pool[(doy+h)%pool.length]+" "+extra};
+const SKY={};
+function skyOf(n){return SKY[n]||(SKY[n]=birthChart(new Date(n*DAYMS).toISOString().slice(0,10),"12:00",["",0,0,"Europe/Budapest"],false))}
+
+function groupOf(p){
+  if(p.rel==="gyerek"){
+    const b=new Date(p.d);b.setFullYear(b.getFullYear()+4);if(b>nowD())return "kicsi";
+    b.setFullYear(b.getFullYear()+14);return b>nowD()?"gyerek":"kozel";
+  }
+  return {par:"par",szulo:"szulo",testver:"kozel",barat:"kozel"}[p.rel]||"munka";
+}
+// A mai bolygók szögei a két képlethez. A Hold egy nap alatt 13 fokot halad, a többi alig, ezért náluk szűkebb a határ.
+function hitsOf(n,A,B){
+  const sky=skyOf(n),out=[];
+  for(const tr of ["moon","sun","mercury","venus"])for(const [who,C] of [["o",B],["te",A]])for(const pl of ["sun","moon","mercury","venus","mars"]){
+    if(C[pl]==null)continue;
+    let d=Math.abs(sky[tr]-C[pl]);if(d>180)d=360-d;
+    for(const [ang,,k] of ASPECTS){const x=Math.abs(d-ang);if(x<=(tr==="moon"?6.6:1))out.push({tr,who,pl,k,x})}
+  }
+  return out.sort((a,b)=>a.x-b.x);
+}
+// Pihenőnap: a Hold szorosan feszült szögben áll valamelyikőtök Napjával, Holdjával vagy Merkúrjával. Két egymást követő nap sosem az.
+// A te bolygóid közül emberenként csak egy számít (idx: hányadik a körben), különben mindenkinél ugyanaz az üzenet jelenne meg.
+function tenseOf(n,A,B,idx){return hitsOf(n,A,B).find(h=>h.tr==="moon"&&(h.k==="t"||h.k==="o")&&h.x<=2&&(h.who==="o"?NAPI.piheno.o[h.pl]:h.pl===["moon","sun","mercury"][idx%3]))}
+function restOf(n,A,B,idx){const h=tenseOf(n,A,B,idx);return h&&!tenseOf(n-1,A,B,idx)?h:null}
+// A ciklus elejétől végigszámolja a napokat, hogy mindig a legrégebben látott szöveg jöjjön. Így mentés nélkül is minden eszközön ugyanaz.
+function pickText(n,A,B,g,h,idx){
+  const T=NAPI.tett[g],seen={},start=n-((n+h)%CIKLUS);let res;
+  for(let i=start;i<=n;i++){
+    if(restOf(i,A,B,idx))continue;
+    const good=hitsOf(i,A,B).filter(x=>x.k==="c"||x.k==="h"),c=[];
+    for(const pl in T)T[pl].forEach((t,j)=>c.push({id:g+"-"+pl+"-"+(j+1),t,hit:good.find(x=>x.pl===pl)}));
+    c.sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)||hashStr(a.id+h+start)-hashStr(b.id+h+start));
+    // Ami egy héten belül már volt, helyette inkább olyan jöjjön, amelyhez ma nincs égi állás.
+    res=c.find(x=>x.hit&&!(i-seen[x.id]<7))||{...c[0],hit:null};seen[res.id]=i;
+  }
+  return res;
+}
+function skyTxt(n,hit,p){
+  if(!hit)return "Ma a Hold "+INE[SIGNS[sIdx(skyOf(n).moon)].n]+" jár";
+  const w=hit.who==="te"?"a te":p.nick||KIE[p.rel]||"az ő";
+  return "A "+PLN[hit.tr]+" "+ALL[hit.k]+" "+w+" "+VELE[hit.who][hit.pl];
+}
+
+/* A választott téma az ember adatai között van: foc={k:téma, s:a saját mondata, ha beírta, p:{téma:[hány lépés van meg, melyik napon lett kész az utolsó]}} */
+function topicsOf(p){const g=groupOf(p);return Object.keys(NAPI.temak).filter(k=>NAPI.temak[k].kinek.includes(g))}
+function topicOf(p){const k=p.foc&&p.foc.k;return k&&topicsOf(p).includes(k)?k:""}
+function stepOf(p){ // done: a mai lépésre már válaszolt; i: a mai lépés sorszáma 0-tól
+  const s=(p.foc&&p.foc.p&&p.foc.p[topicOf(p)])||[0,""],done=s[0]>0&&s[1]===today();
+  return {i:done?s[0]-1:s[0],done};
+}
+// A beírt mondathoz a legtöbb egyező szó alapján keres témát. Minden a készüléken fut, a szöveg nem megy külső szolgáltatáshoz.
+function wordHits(list,s){const t=" "+fold(s).replace(/[^a-z0-9]+/g," ")+" ";return list.reduce((n,w)=>n+(t.includes(" "+(w.endsWith("$")?w.slice(0,-1)+" ":w))?w.length:0),0)}
+function inDanger(p){return !!(p.foc&&p.foc.s)&&wordHits(NAPI.sajat.veszely,p.foc.s)>0}
+function matchTopic(p,s){
+  if(wordHits(NAPI.sajat.veszely,s))return "";
+  let best="",n=0;for(const k of topicsOf(p)){const x=wordHits(NAPI.temak[k].szavak,s);if(x>n){n=x;best=k}}
+  return best;
+}
+function withOwn(p,s){const k=matchTopic(p,s);return {...withTopic(p,k),foc:{...withTopic(p,k).foc,s}}}
+function withTopic(p,k,restart){
+  const old=(p.foc&&p.foc.p)||{};
+  return {...p,foc:{k,...(restart&&p.foc.s?{s:p.foc.s}:{}),p:restart?{...old,[k]:[0,""]}:old}};
+}
+function withAnswer(p,a){
+  const k=topicOf(p),{i}=stepOf(p);if(!k)return p;
+  return {...p,foc:{...p.foc,p:{...p.foc.p,[k]:a==="nem"?[i,""]:[i+1,today()]}}};
+}
+// {id, sky, why, act, ask, rest, step, finished}
+function dailyFor(p,A,B,idx){
+  const n=dayNum(today()),h=hashStr(p.id),g=groupOf(p),k=topicOf(p),T=k&&NAPI.temak[k],s=k?stepOf(p):null,r=restOf(n,A,B,idx);
+  const finished=!!T&&s.i>=T.lepesek.length,on=T&&!finished,pick=a=>a[(n+h)%a.length];
+  // Az első lépés a választás napján mindig megjelenik, pihenőnapon is.
+  if(r&&!(on&&(s.done||s.i===0))){
+    const sky=skyTxt(n,r,p);
+    if(on)return {id:k+"-piheno",sky,why:"Ma pihenőnap van.",act:pick(T.piheno),rest:true};
+    const t=g==="kicsi"?NAPI.piheno.kicsi:NAPI.piheno[r.who][r.pl];
+    return {id:"piheno-"+r.who+"-"+r.pl,sky,why:t[0],act:t[1],rest:true,finished};
+  }
+  if(on){
+    const t=T.lepesek[s.i],hit=hitsOf(n,A,B).find(x=>x.k==="c"||x.k==="h");
+    return {id:k+"-"+(s.i+1),sky:skyTxt(n,hit,p),why:t[0],act:t[1],ask:t[2],step:T.n+", "+(s.i+1)+". lépés (összesen "+T.lepesek.length+")",last:s.i===T.lepesek.length-1};
+  }
+  const c=pickText(n,A,B,g,h,idx),W=NAPI.ok,why=!c.hit?W.csend:((c.hit.who==="o"&&W[g])||W[c.hit.who])[c.hit.pl];
+  return {id:c.id,sky:skyTxt(n,c.hit,p),why:pick(why),act:c.t[0],ask:c.t[1],finished};
 }
 
 /* ---------- Települések (nem kötelező) ---------- */
@@ -776,7 +1074,7 @@ async function signedIn(u){
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
 function clearForm(){
-  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);
+  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);OWN_OPEN.clear();
   fillMe(null);fillPerson(null);$("people").innerHTML="";$("meTxt").textContent="";
   goHome();render();
 }
@@ -1096,26 +1394,100 @@ function renderCircle(){
   const D=S.data,me=getMe();
   $("circleErr").hidden=!S.loadErr;$("circleLoad").hidden=!!D||S.loadErr;
   $("acctMail").textContent=S.user?"Belépve: "+(S.user.email||S.user.displayName||""):"";
-  $("circleDate").textContent=new Date().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  $("circleDate").textContent=nowD().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
   $("newCompare").hidden=!D;$("newCompare").textContent=DRAFT?"Félbehagyott elemzés folytatása":"+ Új ember";
   $("meLine").hidden=!(D&&D.me);if(D&&D.me)$("meTxt").textContent=dateTxt(me);
   const P=D?D.people:[];
   $("circleEmpty").hidden=!D||P.length>0;
   $("circleLimit").textContent=P.length?P.length+" / "+FREE_LIMIT+" ember a körödben":"";
-  $("people").innerHTML=P.map(p=>{
-    let sub=esc(relOf(p)),day="";
-    if(D.me&&typeof Astronomy!=="undefined"){
-      const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.B,p.rel);
-      sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
-      day='<span class="day">'+esc(m.moon)+'</span><p>'+esc(m.text)+'</p>';
-    }
-    return '<li data-id="'+esc(p.id)+'"><button type="button" class="open" data-open><span class="ptop"><span class="pn">'+esc(nameOf(p))+'</span><span class="ps">'+sub+'</span></span>'+day.replace("<p>",'<span class="dtext">').replace("</p>","</span>")+'<span class="go">Elemzés megnyitása ›</span></button>'+
-      (day?'<div class="pact"><span class="rq">Mennyire talált a mai?</span><span class="dstars">'+starBtns(0,"ds")+'</span></div>':"")+'</li>'}).join("");
+  SHOWN=today();
+  $("people").innerHTML=P.map(p=>personCard(p,me)).join("");
 }
-$("people").addEventListener("click",e=>{
-  const li=e.target.closest("li[data-id]");if(!li)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
-  const ds=e.target.closest(".ds");
-  if(ds){const n=+ds.dataset.s;li.querySelector(".dstars").innerHTML=starBtns(n,"ds");CUR_REL=p.rel;ev("napi_ertekeles",n);return}
+let SHOWN="";
+// Reggel, az éjszakára nyitva hagyott appban is az új napi üzenet jelenjen meg.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VIEW==="home"&&S.data&&SHOWN!==today())render()});
+// A mai válasz csak ezen a készüléken marad meg: {d:nap, a:{ember+szöveg:válasz}}
+function answers(){const x=lsGet("ck_nap");return x&&x.d===today()?x:{d:today(),a:{}}}
+function setAnswer(key,a){const x=answers();x.a[key]=a;lsSet("ck_nap",x)}
+function answerTxt(m,a){return a?m.last&&a!=="nem"?NAPI.valaszVege:(m.step&&NAPI.valaszLepes[a])||NAPI.valasz[a]:""}
+const OWN_OPEN=new Set(); // akinél épp nyitva van a saját mondat mezője
+function topicBox(p,m,k,tk,id){
+  const own=(p.foc&&p.foc.s)||"",open=OWN_OPEN.has(p.id),sel=own||open?"egyeb":k,opt=(v,t)=>'<option value="'+v+'"'+(v===sel?" selected":"")+'>'+esc(t)+'</option>';
+  let h='<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc>'+opt("","Csak a napi üzenet")+tk.map(x=>opt(x,NAPI.temak[x].n)).join("")+opt("egyeb",NAPI.sajat.n)+'</select>';
+  if(open)h+='<form class="own" data-own novalidate><label for="own-'+id+'">Írd le egy mondatban. Nevet ne írj.</label><textarea id="own-'+id+'" maxlength="150" rows="3" placeholder="pl. Sokat vitázunk apróságokon">'+esc(own)+'</textarea>'+
+    '<label class="check"><input type="checkbox" data-send> <span>Név nélkül elküldöm a fejlesztőnek is, hogy új téma lehessen belőle</span></label>'+
+    '<p class="formerr" role="alert" hidden></p><div class="ovbtns"><button type="submit" class="btn">Mentem</button><button type="button" class="btn ghost" data-ownx>Mégsem</button></div></form>';
+  else if(own)h+='<p class="small">Ezt írtad: „'+esc(own)+'”</p>'+(inDanger(p)?"":'<p class="small">'+(k?esc(NAPI.sajat.talalt)+'<b>'+esc(NAPI.temak[k].n)+'</b>.':esc(NAPI.sajat.nincs))+'</p>')+'<button type="button" class="linkbtn" data-ownedit>Átírom</button>';
+  if(m.finished&&!open&&!inDanger(p))h+='<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>';
+  return h+'</div>';
+}
+function personCard(p,me){
+  const ok=me&&typeof Astronomy!=="undefined";let sub=esc(relOf(p)),day="";
+  if(ok){
+    const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.A,C.B,S.data.people.findIndex(x=>x.id===p.id)),k=topicOf(p),tk=topicsOf(p),id=esc(p.id);
+    const a=answers().a[p.id+m.id]||(m.step&&stepOf(p).done?"igen":"");
+    sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
+    day='<p class="day">'+esc(m.sky)+'</p>'+(m.step?'<p class="step">'+esc(m.step)+'</p>':"")+'<p class="why">'+esc(m.why)+'</p>'+
+      '<h4>'+(m.rest?"Ma elég ennyi":"Ezt tedd ma")+'</h4><p>'+esc(m.act)+'</p>'+
+      (m.ask?'<h4>Ezt kérdezd meg</h4><p>„'+esc(m.ask)+'”</p>':"")+
+      '<div class="chips fb3" role="group" aria-label="Hogy tetszett a mai üzenet?">'+[m.rest?"jo":"igen","nem","masik"].map(x=>'<button type="button" class="chipb" data-ans="'+x+'" data-msg="'+esc(m.id)+'" aria-pressed="'+(x===a)+'">'+NAPI.gomb[x]+'</button>').join("")+'</div>'+
+      '<p class="ansmsg" role="status">'+esc(answerTxt(m,a))+'</p>'+
+      (tk.length?topicBox(p,m,k,tk,id):"");
+    if(tk.length&&inDanger(p))day='<div class="note help" role="status"><p>'+NAPI.sajat.segitseg.map(esc).join("</p><p>")+'</p></div>'+topicBox(p,m,k,tk,id);
+  }
+  return '<li data-id="'+esc(p.id)+'"><div class="ptop"><h3 class="pn">'+esc(nameOf(p))+'</h3><span class="ps">'+sub+'</span></div>'+day+
+    (ok?'<button type="button" class="linkbtn go" data-open>Elemzés megnyitása ›</button>':"")+'</li>';
+}
+// Egymás után menti a módosításokat, hogy két gyors koppintás ne írja felül egymást.
+let SAVING=Promise.resolve();
+function changePerson(id,f){
+  const u=S.user,run=async()=>{
+    if(!S.data||S.user!==u)throw new Error("user");
+    await saveData({...S.data,people:S.data.people.map(x=>x.id===id?f(x):x)});
+  };
+  const r=SAVING.then(run);SAVING=r.catch(()=>{});return r;
+}
+function cardOf(id){return [...$("people").children].find(x=>x.dataset.id===id)}
+function redrawCard(id,sel){
+  const li=cardOf(id),p=S.data&&S.data.people.find(x=>x.id===id);if(!li||!p)return;
+  li.outerHTML=personCard(p,getMe());const f=cardOf(id).querySelector(sel);if(f)f.focus({preventScroll:true});
+}
+async function changeTopic(p,k,restart){
+  try{await changePerson(p.id,x=>withTopic(x,k,restart));CUR_REL=p.rel;ev("tema",k||"nincs")}
+  catch(e){redrawCard(p.id,"[data-foc]");cardMsg(p.id,SAVE_ERR);return}
+  redrawCard(p.id,"[data-foc]");
+}
+function cardMsg(id,t){const li=cardOf(id),m=li&&li.querySelector(".ansmsg");if(m)m.textContent=t}
+$("people").addEventListener("change",e=>{
+  const s=e.target.closest("[data-foc]");if(!s)return;const id=s.closest("li").dataset.id,p=S.data.people.find(x=>x.id===id);
+  if(!p)return;
+  if(s.value==="egyeb"){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  OWN_OPEN.delete(p.id);changeTopic(p,s.value);
+});
+$("people").addEventListener("submit",async e=>{
+  const f=e.target.closest("[data-own]");if(!f)return;e.preventDefault();
+  const id=f.closest("li").dataset.id,p=S.data&&S.data.people.find(x=>x.id===id);if(!p)return;
+  const err=t=>{const m=f.querySelector(".formerr");m.hidden=!t;m.textContent=t},txt=f.querySelector("textarea").value.replace(/\s+/g," ").trim(),send=f.querySelector("[data-send]").checked,b=f.querySelector("[type=submit]");
+  if(txt.length<3){err("Írj le egy rövid mondatot, vagy válassz a listából.");return}
+  err("");b.disabled=true;
+  try{await changePerson(id,x=>withOwn(x,txt))}catch(x){b.disabled=false;err(SAVE_ERR);return}
+  const q=S.data.people.find(x=>x.id===id);OWN_OPEN.delete(id);CUR_REL=p.rel;
+  // Veszélyre utaló mondatot akkor sem küldünk el, ha bejelölte.
+  if(!inDanger(q)){ev("tema","sajat:"+(topicOf(q)||"nincs"));if(send)ev("sajat_tema",topicOf(q)||"nincs",txt)}
+  redrawCard(id,"[data-foc]");
+});
+$("people").addEventListener("click",async e=>{
+  const li=e.target.closest("li[data-id]");if(!li||!S.data)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
+  const b=e.target.closest("[data-ans]");
+  if(b){
+    const a=b.dataset.ans,id=b.dataset.msg,k=topicOf(p),i=stepOf(p).i,m={step:k&&id===k+"-"+(i+1)};m.last=m.step&&i===NAPI.temak[k].lepesek.length-1;
+    const mark=()=>{const c=cardOf(p.id);if(c)c.querySelectorAll("[data-ans]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ans===a&&x.dataset.msg===id));cardMsg(p.id,answerTxt(m,a))};
+    if(m.step)try{await changePerson(p.id,x=>withAnswer(x,a))}catch(x){cardMsg(p.id,SAVE_ERR);return}
+    setAnswer(p.id+id,a);mark();CUR_REL=p.rel;ev("napi_valasz",id+":"+a);return;
+  }
+  if(e.target.closest("[data-ownedit]")){OWN_OPEN.add(p.id);redrawCard(p.id,"[data-own] textarea");return}
+  if(e.target.closest("[data-ownx]")){OWN_OPEN.delete(p.id);redrawCard(p.id,"[data-foc]");return}
+  if(e.target.closest("[data-again]")){changeTopic(p,topicOf(p),true);return}
   if(e.target.closest("[data-open]")&&getMe()&&typeof Astronomy!=="undefined")openPerson(p);
 });
 $("newCompare").addEventListener("click",startNew);
