@@ -79,7 +79,7 @@ async function signedIn(u){
 function notice(t){const m=$("notice");m.hidden=!t;m.textContent=t||""}
 // Kilépés és fióktörlés után ne maradjon személyes adat a képernyőn.
 function clearForm(){
-  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);
+  LAST=null;DRAFT=null;S.me=null;S.pending=null;lsSet("ck_pending",null);lsSet("ck_nap",null);
   fillMe(null);fillPerson(null);$("people").innerHTML="";$("meTxt").textContent="";
   goHome();render();
 }
@@ -399,26 +399,73 @@ function renderCircle(){
   const D=S.data,me=getMe();
   $("circleErr").hidden=!S.loadErr;$("circleLoad").hidden=!!D||S.loadErr;
   $("acctMail").textContent=S.user?"Belépve: "+(S.user.email||S.user.displayName||""):"";
-  $("circleDate").textContent=new Date().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  $("circleDate").textContent=nowD().toLocaleDateString("hu-HU",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
   $("newCompare").hidden=!D;$("newCompare").textContent=DRAFT?"Félbehagyott elemzés folytatása":"+ Új ember";
   $("meLine").hidden=!(D&&D.me);if(D&&D.me)$("meTxt").textContent=dateTxt(me);
   const P=D?D.people:[];
   $("circleEmpty").hidden=!D||P.length>0;
   $("circleLimit").textContent=P.length?P.length+" / "+FREE_LIMIT+" ember a körödben":"";
-  $("people").innerHTML=P.map(p=>{
-    let sub=esc(relOf(p)),day="";
-    if(D.me&&typeof Astronomy!=="undefined"){
-      const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.B,p.rel);
-      sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
-      day='<span class="day">'+esc(m.moon)+'</span><p>'+esc(m.text)+'</p>';
-    }
-    return '<li data-id="'+esc(p.id)+'"><button type="button" class="open" data-open><span class="ptop"><span class="pn">'+esc(nameOf(p))+'</span><span class="ps">'+sub+'</span></span>'+day.replace("<p>",'<span class="dtext">').replace("</p>","</span>")+'<span class="go">Elemzés megnyitása ›</span></button>'+
-      (day?'<div class="pact"><span class="rq">Mennyire talált a mai?</span><span class="dstars">'+starBtns(0,"ds")+'</span></div>':"")+'</li>'}).join("");
+  SHOWN=today();
+  $("people").innerHTML=P.map(p=>personCard(p,me)).join("");
 }
-$("people").addEventListener("click",e=>{
-  const li=e.target.closest("li[data-id]");if(!li)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
-  const ds=e.target.closest(".ds");
-  if(ds){const n=+ds.dataset.s;li.querySelector(".dstars").innerHTML=starBtns(n,"ds");CUR_REL=p.rel;ev("napi_ertekeles",n);return}
+let SHOWN="";
+// Reggel, az éjszakára nyitva hagyott appban is az új napi üzenet jelenjen meg.
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&VIEW==="home"&&S.data&&SHOWN!==today())render()});
+// A mai válasz csak ezen a készüléken marad meg: {d:nap, a:{ember+szöveg:válasz}}
+function answers(){const x=lsGet("ck_nap");return x&&x.d===today()?x:{d:today(),a:{}}}
+function setAnswer(key,a){const x=answers();x.a[key]=a;lsSet("ck_nap",x)}
+function answerTxt(m,a){return a?m.last&&a!=="nem"?NAPI.valaszVege:(m.step&&NAPI.valaszLepes[a])||NAPI.valasz[a]:""}
+function personCard(p,me){
+  const ok=me&&typeof Astronomy!=="undefined";let sub=esc(relOf(p)),day="";
+  if(ok){
+    const C=compute(me.d,p.d,me,p),m=dailyFor(p,C.A,C.B,S.data.people.findIndex(x=>x.id===p.id)),k=topicOf(p),tk=topicsOf(p),id=esc(p.id);
+    const a=answers().a[p.id+m.id]||(m.step&&stepOf(p).done?"igen":"");
+    sub+=" · "+C.sb.g+" "+C.sb.n+" · "+C.score+"%";
+    day='<p class="day">'+esc(m.sky)+'</p>'+(m.step?'<p class="step">'+esc(m.step)+'</p>':"")+'<p class="why">'+esc(m.why)+'</p>'+
+      '<h4>'+(m.rest?"Ma elég ennyi":"Ezt tedd ma")+'</h4><p>'+esc(m.act)+'</p>'+
+      (m.ask?'<h4>Ezt kérdezd meg</h4><p>„'+esc(m.ask)+'”</p>':"")+
+      '<div class="chips fb3" role="group" aria-label="Hogy tetszett a mai üzenet?">'+[m.rest?"jo":"igen","nem","masik"].map(x=>'<button type="button" class="chipb" data-ans="'+x+'" data-msg="'+esc(m.id)+'" aria-pressed="'+(x===a)+'">'+NAPI.gomb[x]+'</button>').join("")+'</div>'+
+      '<p class="ansmsg" role="status">'+esc(answerTxt(m,a))+'</p>'+
+      (tk.length?'<div class="topic"><label for="foc-'+id+'">Mi foglalkoztat most vele kapcsolatban?</label><select id="foc-'+id+'" data-foc><option value="">Csak a napi üzenet</option>'+tk.map(x=>'<option value="'+x+'"'+(x===k?" selected":"")+'>'+esc(NAPI.temak[x].n)+'</option>').join("")+'</select>'+
+        (m.finished?'<p class="small">Végigmentél a lépéseken. Választhatsz másik témát, vagy <button type="button" class="linkbtn" data-again>elölről kezdheted</button>.</p>':"")+'</div>':"");
+  }
+  return '<li data-id="'+esc(p.id)+'"><div class="ptop"><h3 class="pn">'+esc(nameOf(p))+'</h3><span class="ps">'+sub+'</span></div>'+day+
+    (ok?'<button type="button" class="linkbtn go" data-open>Elemzés megnyitása ›</button>':"")+'</li>';
+}
+// Egymás után menti a módosításokat, hogy két gyors koppintás ne írja felül egymást.
+let SAVING=Promise.resolve();
+function changePerson(id,f){
+  const u=S.user,run=async()=>{
+    if(!S.data||S.user!==u)throw new Error("user");
+    await saveData({...S.data,people:S.data.people.map(x=>x.id===id?f(x):x)});
+  };
+  const r=SAVING.then(run);SAVING=r.catch(()=>{});return r;
+}
+function cardOf(id){return [...$("people").children].find(x=>x.dataset.id===id)}
+function redrawCard(id,sel){
+  const li=cardOf(id),p=S.data&&S.data.people.find(x=>x.id===id);if(!li||!p)return;
+  li.outerHTML=personCard(p,getMe());const f=cardOf(id).querySelector(sel);if(f)f.focus({preventScroll:true});
+}
+async function changeTopic(p,k,restart){
+  try{await changePerson(p.id,x=>withTopic(x,k,restart));CUR_REL=p.rel;ev("tema",k||"nincs")}
+  catch(e){redrawCard(p.id,"[data-foc]");cardMsg(p.id,SAVE_ERR);return}
+  redrawCard(p.id,"[data-foc]");
+}
+function cardMsg(id,t){const li=cardOf(id),m=li&&li.querySelector(".ansmsg");if(m)m.textContent=t}
+$("people").addEventListener("change",e=>{
+  const s=e.target.closest("[data-foc]");if(!s)return;const id=s.closest("li").dataset.id,p=S.data.people.find(x=>x.id===id);
+  if(p)changeTopic(p,s.value);
+});
+$("people").addEventListener("click",async e=>{
+  const li=e.target.closest("li[data-id]");if(!li||!S.data)return;const p=S.data.people.find(x=>x.id===li.dataset.id);if(!p)return;
+  const b=e.target.closest("[data-ans]");
+  if(b){
+    const a=b.dataset.ans,id=b.dataset.msg,k=topicOf(p),i=stepOf(p).i,m={step:k&&id===k+"-"+(i+1)};m.last=m.step&&i===NAPI.temak[k].lepesek.length-1;
+    const mark=()=>{const c=cardOf(p.id);if(c)c.querySelectorAll("[data-ans]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ans===a&&x.dataset.msg===id));cardMsg(p.id,answerTxt(m,a))};
+    if(m.step)try{await changePerson(p.id,x=>withAnswer(x,a))}catch(x){cardMsg(p.id,SAVE_ERR);return}
+    setAnswer(p.id+id,a);mark();CUR_REL=p.rel;ev("napi_valasz",id+":"+a);return;
+  }
+  if(e.target.closest("[data-again]")){changeTopic(p,topicOf(p),true);return}
   if(e.target.closest("[data-open]")&&getMe()&&typeof Astronomy!=="undefined")openPerson(p);
 });
 $("newCompare").addEventListener("click",startNew);

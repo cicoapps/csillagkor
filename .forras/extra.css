@@ -77,18 +77,15 @@ input[type=date],select,input[type=text]{font-size:16px;min-height:46px}
 .links li.more{background:transparent;border:0;padding:4px 2px;color:var(--muted);font-size:.9rem}
 .fbk{text-align:center}
 .stars{display:flex;justify-content:center;gap:6px;margin-top:6px}
-.st,.ds{background:none;border:0;cursor:pointer;color:var(--line);line-height:1;padding:4px}
+.st{background:none;border:0;cursor:pointer;color:var(--line);line-height:1;padding:4px}
 .st{font-size:2.3rem;min-width:44px;min-height:44px}
-.st[aria-pressed="true"],.ds[aria-pressed="true"]{color:var(--gold)}
+.st[aria-pressed="true"]{color:var(--gold)}
 .stxt{color:var(--muted);font-size:.9rem;margin-top:2px;min-height:1.4em}
 #fbmore{text-align:left;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chipb{background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:8px 12px;min-height:40px;font:600 .86rem var(--body);cursor:pointer}
 .chipb[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .fbk textarea{width:100%;min-height:80px;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;resize:vertical}
-.pact{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pact .rq{margin:0;font-size:.85rem}
-.ds{font-size:1.5rem;min-width:36px;min-height:36px}
 input[type=time]{width:100%;background:var(--ink);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-size:16px;min-height:46px}
 .row2{align-items:end}
 .person[hidden]{display:none}
@@ -105,10 +102,17 @@ h2:focus{outline:none}
 .meline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .meline[hidden]{display:none}
 .meline b{color:var(--gold);font-weight:700;margin-right:4px}
-.people .open{display:block;width:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.people .go{display:block;margin-top:10px;color:var(--gold);font-weight:600;font-size:.9rem}
-.people .day,.people .dtext{display:block}
-.people .dtext{margin-top:4px;font-size:.95rem}
+.people .go{margin-top:8px;min-height:44px;text-decoration:none;font-size:.9rem}
+.people h3{font-weight:400;margin:0}
+.people h4{font:400 1rem var(--display);color:var(--gold);margin:14px 0 0}
+.people .day{font-size:.85rem;letter-spacing:0;text-transform:none}
+.people .step{color:var(--muted);font-size:.85rem}
+.people .why{font:400 1.25rem/1.35 var(--display);margin-top:10px}
+.fb3{margin-top:14px}
+.fb3 .chipb{min-height:44px}
+.people .ansmsg{color:var(--good);font-size:.9rem;min-height:1.5em}
+.topic{margin-top:8px;padding-top:12px;border-top:1px dashed var(--line)}
+.topic label{text-transform:none;letter-spacing:0;font-size:.9rem}
 .state{font-size:.85rem;font-weight:700;color:var(--muted)}
 .state.ok{color:var(--good)}
 #pcard h2{color:var(--gold);font-size:1.5rem;overflow-wrap:anywhere}
